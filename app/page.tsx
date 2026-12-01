@@ -205,7 +205,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section>
+      <section className="on-navy">
         <div className="container">
           <div className="section-head">
             <span className="kicker">Why clients choose BeamX</span>

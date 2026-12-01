@@ -1,35 +1,42 @@
 /* =========================================================
    BeamX Solutions: site styles
-   Direction: candid, exact, grounded. The weekly report on paper.
-   Warm paper neutrals, navy ink as the one accent (from the logo),
+   Direction: candid, exact, grounded. The weekly report, in BeamX blue.
+   Colours come from the logo: navy leads, sky blue supports,
    orange only as "the mark" on the top-ranked item.
    Spacing on a 4px grid. One easing curve.
    ========================================================= */
 
+:root,
+.report,
+.calendar {
+  /* Cool, blue-tinted ramp, light */
+  --page: #eef4fb;
+  --tint: #dce8f6;   /* alternating sections */
+  --card: #fbfdff;
+  --raised: #e2ecf7;
+  --text: #0b1d36;
+  --text-2: #3f5573;
+  --text-3: #52667f;
+  --line: rgba(2, 40, 90, 0.1);
+  --line-2: rgba(2, 40, 90, 0.18);
+
+  /* Brand, from the logo */
+  --ink: #02428e;        /* BeamX navy: the lead colour */
+  --ink-hover: #013470;
+  --ink-soft: rgba(2, 66, 142, 0.1);
+  --sky: #008bd8;        /* the X's light stroke: bars, rules, fills */
+  --sky-ink: #006aa8;    /* sky blue dark enough for text on light backgrounds */
+  --mark: #f27900;
+}
+
 :root {
-  /* Warm paper ramp, light */
-  --page: #f7f4ee;
-  --card: #fdfbf7;
-  --raised: #efe9df;
-  --text: #1f1b16;
-  --text-2: #5e554a;
-  --text-3: #736a5e;
-  --line: rgba(31, 27, 22, 0.09);
-  --line-2: rgba(31, 27, 22, 0.16);
-
-  /* Warm ramp, dark (footer and closing band) */
-  --d-page: #161513;
-  --d-card: #1c1a18;
-  --d-raised: #262421;
-  --d-text: #efe9de;
-  --d-text-2: #aaa398;
-  --d-line: rgba(239, 233, 222, 0.1);
-
-  /* Brand: navy ink is the accent, orange is the mark */
-  --ink: #02428e;
-  --ink-hover: #033574;
-  --ink-soft: rgba(2, 66, 142, 0.08);
-  --mark: #f07e00;
+  /* Deep navy ramp (announcement line, GDI band, footer) */
+  --d-page: #031c3f;
+  --d-card: #0a2a55;
+  --d-raised: #12376a;
+  --d-text: #f2f7fd;
+  --d-text-2: #b3c7e2;
+  --d-line: rgba(255, 255, 255, 0.12);
 
   --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -42,7 +49,7 @@
   --r-panel: 20px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-float: 0 1px 2px rgba(31, 27, 22, 0.05), 0 8px 24px rgba(31, 27, 22, 0.06);
+  --shadow-float: 0 1px 2px rgba(1, 20, 48, 0.08), 0 12px 32px rgba(1, 20, 48, 0.14);
 }
 
 *,
@@ -88,12 +95,12 @@ h4 { font-size: 17px; line-height: 1.35; letter-spacing: 0; }
 .narrow { max-width: 800px; }
 
 /* ---------- Kicker: the small line above a heading ---------- */
-.kicker { display: block; font-size: 14px; font-weight: 500; color: var(--text-2); margin-bottom: 12px; }
+.kicker { display: block; font-size: 14px; font-weight: 500; color: var(--sky-ink); margin-bottom: 12px; }
 
 /* ---------- Signature: ranks ----------
    Anything BeamX puts in order gets a mono rank. Only the top item
    carries the orange mark, the beam from the X in the logo. */
-.rank { font-size: 13px; color: var(--text-3); letter-spacing: 0.01em; position: relative; display: inline-block; }
+.rank { font-size: 13px; color: var(--sky-ink); letter-spacing: 0.01em; position: relative; display: inline-block; }
 .rank.top { color: var(--text); }
 .rank.top::after {
   content: ""; position: absolute; left: 0; width: 20px; bottom: -4px; height: 2px;
@@ -116,19 +123,19 @@ h4 { font-size: 17px; line-height: 1.35; letter-spacing: 0; }
 .btn-primary:hover { background: var(--ink-hover); }
 .btn-secondary { background: var(--card); color: var(--text); border-color: var(--line-2); }
 .btn-secondary:hover { background: var(--raised); }
-.btn-light { background: var(--d-text); color: var(--d-page); }
-.btn-light:hover { background: #fff; }
-.btn-ghost-light { color: var(--d-text); border-color: var(--d-line); }
-.btn-ghost-light:hover { background: var(--d-raised); }
+.btn-light { background: #fff; color: var(--ink); }
+.btn-light:hover { background: var(--d-text); }
+.btn-ghost-light { color: var(--d-text); border-color: rgba(255, 255, 255, 0.28); }
+.btn-ghost-light:hover { background: rgba(255, 255, 255, 0.1); }
 
 .link { font-weight: 500; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
 .link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Announcement line ---------- */
-.announce { background: var(--raised); border-bottom: 1px solid var(--line); font-size: 14px; text-align: center; padding: 8px 16px; }
-.announce a { color: var(--text-2); text-decoration: none; }
-.announce a:hover { color: var(--text); }
-.announce strong { color: var(--text); font-weight: 500; }
+.announce { background: var(--d-page); font-size: 14px; text-align: center; padding: 8px 16px; }
+.announce a { color: var(--d-text-2); text-decoration: none; }
+.announce a:hover { color: var(--d-text); }
+.announce strong { color: var(--d-text); font-weight: 500; }
 
 /* ---------- Header ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--page); border-bottom: 1px solid transparent; transition: border-color 160ms var(--ease); }
@@ -138,7 +145,7 @@ h4 { font-size: 17px; line-height: 1.35; letter-spacing: 0; }
 .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
 .nav-links a { display: block; text-decoration: none; font-size: 15px; color: var(--text-2); padding: 8px 12px; border-radius: 8px; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
 .nav-links a:hover { color: var(--text); background: var(--raised); }
-.nav-links a[aria-current="page"] { color: var(--text); }
+.nav-links a[aria-current="page"] { color: var(--ink); background: var(--ink-soft); }
 .nav-cta { display: flex; align-items: center; gap: 12px; }
 .nav-login { font-size: 15px; color: var(--text-2); text-decoration: none; }
 .nav-login:hover { color: var(--text); }
@@ -161,7 +168,7 @@ h4 { font-size: 17px; line-height: 1.35; letter-spacing: 0; }
 /* ---------- Sections ---------- */
 section { padding: 96px 0; }
 .section-tight { padding: 64px 0; }
-.on-card { background: var(--card); border-block: 1px solid var(--line); }
+.on-card { background: var(--tint); border-block: 1px solid var(--line); }
 .section-head { max-width: 720px; margin-bottom: 48px; }
 .section-head p { font-size: 18px; color: var(--text-2); margin: 0; }
 .lede { font-size: 19px; line-height: 1.55; color: var(--text-2); max-width: 36rem; }
@@ -178,13 +185,13 @@ section { padding: 96px 0; }
 .card h3, .card h4 { margin-bottom: 8px; }
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-panel); overflow: hidden; }
 
-.icon { width: 18px; height: 18px; color: var(--text-3); flex: none; }
+.icon { width: 18px; height: 18px; color: var(--sky-ink); flex: none; }
 
 .meta { font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--text-3); font-variant-numeric: tabular-nums; }
 
 .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .checklist li { position: relative; padding-left: 20px; color: var(--text-2); }
-.checklist li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 1px; background: var(--text-3); }
+.checklist li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 2px; border-radius: 1px; background: var(--sky); }
 
 /* ---------- Ledger: ruled rows used for lists of things ---------- */
 .ledger { border-top: 1px solid var(--line-2); }
@@ -224,16 +231,41 @@ a.ledger-row:hover .go { color: var(--ink); transform: translateX(4px); }
 .page-hero .lede { margin-bottom: 0; }
 .page-hero .actions { margin-top: 32px; }
 
+/* ---------- Navy bands ----------
+   The home hero, inner page heroes and the US hero sit on BeamX navy.
+   Add .on-navy to any other section to put it on navy too.
+   Re-pointing the colour variables flips everything inside to light-on-navy;
+   the report and calendar cards switch back to the light ramp (see :root). */
+.hero, .page-hero, .on-navy {
+  background: var(--ink);
+  --text: #ffffff;
+  --text-2: #c9daf0;
+  --text-3: #b9cde8;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-2: rgba(255, 255, 255, 0.24);
+  --raised: rgba(255, 255, 255, 0.1);
+  --card: transparent;
+  --sky-ink: #8fd0f7;
+  color: var(--text);
+}
+.hero .btn-primary, .page-hero .btn-primary, .on-navy .btn-primary { background: #fff; color: var(--ink); }
+.hero .btn-primary:hover, .page-hero .btn-primary:hover, .on-navy .btn-primary:hover { background: var(--d-text); }
+.hero .btn-secondary, .page-hero .btn-secondary, .on-navy .btn-secondary { border-color: rgba(255, 255, 255, 0.32); }
+.hero .btn-secondary:hover, .page-hero .btn-secondary:hover, .on-navy .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+.hero :focus-visible, .page-hero :focus-visible, .on-navy :focus-visible { outline-color: #fff; }
+.hero .report :focus-visible, .hero .calendar :focus-visible { outline-color: var(--ink); }
+.page-hero { padding-bottom: 72px; }
+
 /* ---------- Moment 1: the weekly Beacon report ---------- */
-.report { background: var(--card); border: 1px solid var(--line-2); border-radius: var(--r-panel); box-shadow: var(--shadow-float); padding: 28px; }
+.report { color: var(--text); background: var(--card); border: 1px solid var(--line-2); border-radius: var(--r-panel); box-shadow: var(--shadow-float); padding: 28px; }
 .report-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .report-head h3 { font-size: 17px; margin: 0; }
 .report-scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .score span { display: block; font-size: 13px; color: var(--text-2); }
 .score strong { display: block; font-family: var(--font-mono); font-weight: 400; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin: 4px 0 8px; }
 .score .bar { height: 4px; border-radius: 2px; background: var(--raised); overflow: hidden; }
-.score .bar i { display: block; height: 100%; background: rgba(31, 27, 22, 0.32); }
-.score.low .bar i { background: var(--ink); }
+.score .bar i { display: block; height: 100%; background: var(--sky); }
+.score.low .bar i { background: var(--mark); }
 .score.low strong { color: var(--ink); }
 .report-list-head { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 0 8px; }
 .report-list-head h4 { font-size: 15px; margin: 0; }
@@ -260,7 +292,7 @@ a.ledger-row:hover .go { color: var(--ink); transform: translateX(4px); }
 
 /* ---------- Statement ---------- */
 .statement { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3vw, 36px); line-height: 1.3; letter-spacing: -0.02em; max-width: 30ch; margin: 0; }
-.statement span { color: var(--text-3); }
+.statement span { color: var(--ink); }
 @media (min-width: 900px) { .statement { max-width: 36ch; } }
 
 /* ---------- Method: See, Decide, Act ---------- */
@@ -354,7 +386,7 @@ a.ledger-row:hover .go { color: var(--ink); transform: translateX(4px); }
 .package.featured { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 
 /* ---------- Moment 2: compliance calendar ---------- */
-.calendar { background: var(--card); border: 1px solid var(--line-2); border-radius: var(--r-panel); box-shadow: var(--shadow-float); padding: 28px; }
+.calendar { color: var(--text); background: var(--card); border: 1px solid var(--line-2); border-radius: var(--r-panel); box-shadow: var(--shadow-float); padding: 28px; }
 .cal-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .cal-head h3 { font-size: 17px; margin: 0; }
 .cal-month { padding: 20px 0; border-bottom: 1px solid var(--line); }
@@ -372,7 +404,7 @@ a.ledger-row:hover .go { color: var(--ink); transform: translateX(4px); }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--card); }
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th, td { text-align: left; padding: 16px 24px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: 13px; font-weight: 500; color: var(--text-2); background: var(--raised); }
+th { font-size: 13px; font-weight: 500; color: var(--ink); background: var(--raised); }
 tr:last-child td { border-bottom: 0; }
 td { color: var(--text-2); }
 td strong { color: var(--text); font-weight: 500; }
@@ -409,7 +441,7 @@ a.chip:hover { background: var(--raised); }
 .faq details p { color: var(--text-2); margin: 12px 0 0; max-width: 720px; }
 .faq a { color: var(--ink); }
 
-.notice { border-left: 2px solid var(--line-2); padding: 4px 0 4px 20px; color: var(--text-2); font-size: 15px; margin: 48px 0 0; max-width: 800px; }
+.notice { border-left: 2px solid var(--sky); padding: 4px 0 4px 20px; color: var(--text-2); font-size: 15px; margin: 48px 0 0; max-width: 800px; }
 
 /* ---------- Stats ---------- */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
@@ -420,11 +452,12 @@ a.chip:hover { background: var(--raised); }
 
 /* ---------- Closing band ---------- */
 .cta-band { padding: 0 0 96px; }
-.cta-inner { background: var(--d-page); color: var(--d-text); border-radius: var(--r-panel); padding: 64px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: end; }
+.cta-inner { background: var(--ink); color: var(--d-text); border-radius: var(--r-panel); padding: 64px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: end; }
 .cta-inner h2 { color: var(--d-text); margin: 0 0 16px; max-width: 22ch; }
 .cta-inner p { color: var(--d-text-2); margin: 0; max-width: 32rem; font-size: 17px; }
 .cta-inner .actions { justify-content: flex-end; }
-.cta-inner .kicker { color: var(--d-text-2); }
+.cta-inner .kicker { color: #8fd0f7; }
+.cta-inner p { color: #c9daf0; }
 @media (max-width: 860px) { .cta-inner { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; } .cta-inner .actions { justify-content: flex-start; } }
 
 /* ---------- Footer ---------- */
@@ -437,7 +470,7 @@ a.chip:hover { background: var(--raised); }
 .site-footer h4 { color: var(--d-text); font-family: var(--font-body); font-size: 14px; font-weight: 500; margin-bottom: 16px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .site-footer a { text-decoration: none; color: var(--d-text-2); transition: color 160ms var(--ease); }
-.site-footer a:hover { color: var(--d-text); }
+.site-footer a:hover { color: #8fd0f7; }
 .footer-tagline { font-family: var(--font-display); font-size: 22px; letter-spacing: -0.01em; color: var(--d-text); margin-bottom: 8px; }
 .footer-bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--d-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; }
 

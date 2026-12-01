@@ -23,7 +23,7 @@ export default function ConsultingPage() {
         </div>
       </section>
 
-      <section className="section-tight" style={{ paddingTop: "0" }}>
+      <section className="section-tight">
         <div className="container">
           <nav className="chips" aria-label="Practice areas">
             <a className="chip" href="#data">Data and decision support</a>

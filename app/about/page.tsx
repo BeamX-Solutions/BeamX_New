@@ -17,7 +17,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-tight" style={{ paddingTop: "16px" }}>
+      <section className="section-tight">
         <div className="container">
           <div className="stats">
             <div className="stat"><strong>2023</strong><span>Founded in Lagos, Nigeria</span></div>

@@ -21,7 +21,7 @@ export default function WorkPage() {
 
       {/* TODO: every client name below needs written approval before going live.
            Add verified results where marked in the company profile. */}
-      <section className="section-tight" style={{ paddingTop: "16px" }}>
+      <section className="section-tight">
         <div className="container">
           <div className="cases">
             <article className="case" id="perficient">

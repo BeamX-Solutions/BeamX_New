@@ -19,7 +19,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section style={{ paddingTop: "0" }}>
+      <section>
         <div className="container split">
           <div className="card" style={{ padding: "32px" }}>
             <h3>Send a message</h3>

@@ -25,7 +25,7 @@ export default function PlatformPage() {
         </div>
       </section>
 
-      <section className="section-tight" style={{ paddingTop: "0" }}>
+      <section className="section-tight">
         <div className="container">
           <div className="band">
             <span className="kicker" style={{ color: "var(--d-text-2)" }}>How GDI works</span>
