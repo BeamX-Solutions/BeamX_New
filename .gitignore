@@ -1,0 +1,14 @@
+# Build output (regenerate with: python3 build.py)
+dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Local Claude settings
+.claude/settings.local.json

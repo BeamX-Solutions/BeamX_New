@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {{head Contact | Book a free 30-minute call with BeamX Solutions, or send us a message. Offices in Lagos, Nigeria and Delaware, USA.}}
+</head>
+<body>
+  {{header contact}}
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="kicker">Contact</span>
+        <h1>Tell us where you are and where you want to be</h1>
+        <p class="lede">The fastest way to start is a free 30-minute call. Prefer to write? Send a message and we'll get back to you.</p>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="container split">
+        <div class="card" style="padding:32px">
+          <h3>Send a message</h3>
+          <form class="form mt-16" id="contact-form">
+            <div class="pair">
+              <label>Name<input name="name" type="text" autocomplete="name" required /></label>
+              <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+            </div>
+            <div class="pair">
+              <label>Company <span class="hint">Optional</span><input name="company" type="text" autocomplete="organization" /></label>
+              <label>Interested in
+                <select name="interest">
+                  <option>Consulting</option>
+                  <option>GDI Platform (Beacon, Luna, Stellar)</option>
+                  <option>US Expansion</option>
+                  <option>BeamX Foundation</option>
+                  <option>Something else</option>
+                </select>
+              </label>
+            </div>
+            <label>Where you are and where you want to be<textarea name="message" required></textarea></label>
+            <div class="actions">
+              <button class="btn btn-primary" type="submit">Send message</button>
+              <span class="hint">Opens your email app with the message ready</span>
+            </div>
+          </form>
+        </div>
+
+        <div>
+          <h3>Book a free call</h3>
+          <p class="muted">30 minutes to learn your goals, numbers and constraints. No obligation.</p>
+          <a class="btn btn-secondary" href="{{CALENDLY}}" target="_blank" rel="noopener">Pick a time</a>
+          <ul class="contact-list mt-32">
+            <li>{{icon mail}}<div><strong>Email</strong><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></div></li>
+            <li>{{icon phone}}<div><strong>Phone and WhatsApp</strong><a href="tel:{{PHONE_LINK}}">{{PHONE}}</a></div></li>
+            <li>{{icon pin}}<div><strong>Lagos, Nigeria</strong><span>{{ADDRESS_LAGOS}}</span></div></li>
+            <!-- TODO: add Delaware address once confirmed. -->
+            <li>{{icon globe}}<div><strong>Delaware, USA</strong><span>US office address coming soon</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {{footer}}
+</body>
+</html>
