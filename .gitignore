@@ -1,9 +1,8 @@
-# Build output (regenerate with: python3 build.py)
-dist/
-
-# Python
-__pycache__/
-*.pyc
+# Dependencies and build output
+node_modules/
+.next/
+out/
+*.tsbuildinfo
 
 # OS / editor
 .DS_Store

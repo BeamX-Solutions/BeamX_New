@@ -1,20 +1,25 @@
 # BeamX Solutions website
 
-Static site with no framework. Pages live in `src/pages/`, and shared pieces (head, header, CTA, footer) live in `src/partials/`.
+Next.js (App Router, TypeScript) site, exported as static HTML.
 
 ```bash
-python3 build.py           # builds into dist/
-python3 build.py --serve   # builds and serves on http://localhost:8000
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # static site written to out/
 ```
 
-Deploy the `dist/` folder to any static host (Vercel, Netlify, cPanel and so on).
-You can change links, email, phone and the Calendly URL once in the `SITE` dict in `build.py`.
+Deploy the `out/` folder to any static host (cPanel, Netlify and so on), or connect the repo to Vercel, which detects Next.js on its own.
+
+- Pages live in `app/<route>/page.tsx`. The home page is `app/page.tsx`.
+- The header, footer, CTA band and icons live in `components/`.
+- You can change links, email, phone and the Calendly URL once in `SITE` in `lib/site.ts`. The nav is `NAV` in the same file.
+- Styles are in `app/globals.css`. Images are in `public/assets/`.
 
 ## To confirm before going live
 Search the source for `TODO` to find each item:
 - Written approval to name the clients (Perficient, NBA Anaocha, Maple Maven Designs)
 - Verified results for each case study, plus 2–3 approved testimonials
-- Beacon's new URL (`BEACON_URL`; it currently points to the old site's /products/beacon)
+- Beacon's new URL (`BEACON_URL` in `lib/site.ts`; it currently points to the old site's /products/beacon)
 - Vision statement, diagnostic length, platform pricing model, US package prices
 - University of Nigeria partnership details, Foundation impact numbers
 - CAC RC number, US entity name and Delaware address, LinkedIn URL

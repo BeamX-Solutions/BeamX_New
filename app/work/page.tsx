@@ -1,0 +1,90 @@
+import Link from "next/link";
+import { Cta } from "@/components/Cta";
+import { Icon } from "@/components/Icon";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata(
+  "Our Work",
+  "Selected BeamX work: an automated campaign for Perficient, digital infrastructure for the Nigerian Bar Association Anaocha Branch, and organization design for Maple Maven Designs.",
+);
+
+export default function WorkPage() {
+  return (
+    <main id="main">
+      <section className="page-hero">
+        <div className="container">
+          <span className="kicker">Selected work</span>
+          <h1>Campaigns, platforms and structure we built and ran</h1>
+          <p className="lede">For businesses and professional bodies in Nigeria. Proof over promise: we measure our work and report on it every week.</p>
+        </div>
+      </section>
+
+      {/* TODO: every client name below needs written approval before going live.
+           Add verified results where marked in the company profile. */}
+      <section className="section-tight" style={{ paddingTop: "16px" }}>
+        <div className="container">
+          <div className="cases">
+            <article className="case" id="perficient">
+              <div>
+                <p className="client">Perficient</p>
+                <p className="sector">Premium chauffeur and logistics, Abuja and Lagos</p>
+                <span className="meta">Campaign automation · Fractional marketing · Repositioning</span>
+              </div>
+              <div>
+                <h3>A December campaign that ran itself</h3>
+                <p>BeamX designed and fully automated a December 2025 advance-booking campaign, built on the GDI framework. BeamX now serves as Perficient's fractional marketing team and is leading its 2026 repositioning as a city brand, including partnerships with premium event organizers.</p>
+                <div className="figures">
+                  <div><strong>7,000</strong><span>people reached</span></div>
+                </div>
+              </div>
+            </article>
+
+            <article className="case" id="nba-anaocha">
+              <div>
+                <p className="client">Nigerian Bar Association, Anaocha Branch</p>
+                <p className="sector">Professional association</p>
+                <span className="meta">Membership portal · Remuneration platform · SLA</span>
+              </div>
+              <div>
+                <h3>Digital infrastructure for a professional body</h3>
+                <p className="mb-0">BeamX built a membership portal for member records and services, and a remuneration portal aligned with the Legal Practitioners Remuneration Order 2023, delivered and supported under a formal service level agreement.</p>
+              </div>
+            </article>
+
+            <article className="case" id="maple-maven">
+              <div>
+                <p className="client">Maple Maven Designs</p>
+                <p className="sector">Interior design studio</p>
+                <span className="meta">Organization design · SOPs and controls · Training</span>
+              </div>
+              <div>
+                <h3>Structure for a growing studio</h3>
+                <p className="mb-0">Late approvals were causing project delays and rework. BeamX delivered an org design and org chart, SOPs, job descriptions, approval workflows and internal controls, then trained the team to run them.</p>
+              </div>
+            </article>
+
+            <article className="case" id="gdi">
+              <div>
+                <p className="client">GDI products</p>
+                <p className="sector">Beacon and Luna</p>
+                <span className="meta">Decision support at scale</span>
+              </div>
+              <div>
+                <h3>Health scores and marketing plans for 200+ businesses</h3>
+                <p>Beacon and Luna have given more than 200 businesses health scores, ranked action lists and execution-ready marketing plans.</p>
+                <div className="figures">
+                  <div><strong>200+</strong><span>businesses served</span></div>
+                </div>
+                <p className="mt-32 mb-0"><Link className="link" href="/platform">Explore the GDI platform <Icon name="arrow" /></Link></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* TODO: add 2 to 3 approved client testimonials (quote, name, title) as a section here. */}
+
+      <Cta />
+    </main>
+  );
+}
