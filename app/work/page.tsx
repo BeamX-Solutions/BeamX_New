@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/Icon";
 import { pageMetadata } from "@/lib/metadata";
+import { Glyph } from "@/components/Glyph";
+import { Rebus } from "@/components/Rebus";
 
 export const metadata = pageMetadata(
   "Our Work",
@@ -12,10 +14,20 @@ export default function WorkPage() {
   return (
     <main id="main">
       <section className="page-hero">
-        <div className="container">
-          <span className="kicker">Selected work</span>
-          <h1>Campaigns, platforms and structure we built and ran</h1>
-          <p className="lede">For businesses and professional bodies in Nigeria. Proof over promise: we measure our work and report on it every week.</p>
+        <div className="container hero-split">
+          <div className="hero-text">
+            <h1><Glyph name="megaphone" tilt={-5} word="Campaigns," /> <Glyph name="layers" tilt={5} word="platforms" /> and <Glyph name="building" tilt={-4} word="structure" /> <span className="quiet">we built and ran</span></h1>
+            <p className="lede">Planned and built by one company, for businesses and professional bodies in Nigeria.</p>
+          </div>
+          <Rebus
+            label="Work for Perficient, Maple Maven Designs and the Nigerian Bar Association, Anaocha Branch"
+            signs={["+", "+"]}
+            pieces={[
+              { note: "a campaign", photo: "/assets/home/perficient.jpg" },
+              { note: "a structure", photo: "/assets/home/maple-maven.jpg" },
+              { note: "a platform", photo: "/assets/home/nba-anaocha.jpg" },
+            ]}
+          />
         </div>
       </section>
 

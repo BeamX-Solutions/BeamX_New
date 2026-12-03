@@ -3,34 +3,53 @@ import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/Icon";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
+import { Glyph } from "@/components/Glyph";
+import { Rebus } from "@/components/Rebus";
 
 export const metadata = pageMetadata(
   "GDI Platform",
-  "GDI (Guided Decision Intelligence) is BeamX's AI platform. Stellar, Beacon and Luna turn your business context into clear, prioritized decisions. Used by 200+ businesses.",
+  "GDI is BeamX consulting as software. Stellar, Beacon and Luna show you what to do next, without a full consultation. Used by 200+ businesses.",
 );
 
 export default function PlatformPage() {
   return (
     <main id="main">
       <section className="page-hero">
-        <div className="container">
-          <span className="kicker">GDI, Guided Decision Intelligence</span>
-          <h1>Ranked decisions from your business context, not just answers</h1>
-          <p className="lede">GDI takes your profile, numbers, market and goals, runs them through AI guided by structured business frameworks, and returns decisions you can act on. GDI recommends, you decide.</p>
-          <div className="actions">
-            <a className="btn btn-primary" href="#tools">Find your tool</a>
-            <a className="btn btn-secondary" href={SITE.CALENDLY} target="_blank" rel="noopener">Talk to the team</a>
+        <div className="container hero-split">
+          <div className="hero-text">
+            <h1>Know your next <Glyph name="flag" tilt={-6} word="step" /> <span className="quiet">without a full consultation</span></h1>
+            <p className="lede">GDI (Guided Decision Intelligence) is our consulting method as software. Answer questions about your business and get a ranked list of what to do next, with the reasoning shown. You decide, and our team can step in if you want help.</p>
+            <div className="actions">
+              <a className="btn btn-primary" href="#tools">Find your tool</a>
+              <a className="btn btn-secondary" href={SITE.CALENDLY} target="_blank" rel="noopener">Talk to the team</a>
+            </div>
+            <p className="hero-note">Beacon and Luna have served more than 200 businesses</p>
           </div>
-          <p className="hero-note">Beacon and Luna have served more than 200 businesses</p>
+          <Rebus
+            label="Your numbers, plus our method, equals your next steps in order"
+            pieces={[
+              { note: "your numbers", art: <Icon name="chart" /> },
+              { note: "our method", tone: "navy", art: <Icon name="compass" /> },
+              {
+                note: "your next steps, in order",
+                tone: "paper",
+                art: (
+                  <span className="rebus-list">
+                    <span><b className="rank top">01</b>Reply to leads faster</span>
+                    <span><b className="rank">02</b>Check stock every Friday</span>
+                  </span>
+                ),
+              },
+            ]}
+          />
         </div>
       </section>
 
       <section className="section-tight">
         <div className="container">
           <div className="band">
-            <span className="kicker" style={{ color: "var(--d-text-2)" }}>How GDI works</span>
-            <h2>Your context in, ranked decisions out</h2>
-            <p className="mb-0" style={{ maxWidth: "36rem" }}>The same see, decide, act method our consultants use, built into software.</p>
+            <h2>Your context in, ranked <Glyph name="target" tilt={5} word="decisions" /> out</h2>
+            <p className="mb-0" style={{ maxWidth: "36rem" }}>The way our consultants review a business, built into software.</p>
             <div className="pipeline">
               <div className="pipe"><span className="meta">Input</span><h4>Your context</h4><p>Profile, numbers, market and goals, from a set of guided questions.</p></div>
               <div className="pipe-arrow"><Icon name="arrow" /></div>
@@ -45,12 +64,11 @@ export default function PlatformPage() {
       <section id="tools">
         <div className="container">
           <div className="section-head">
-            <span className="kicker">Three tools, three stages</span>
-            <h2>Start where your business is today</h2>
+            <h2>Start where your business is <Glyph name="pin" tilt={-5} word="today" /></h2>
           </div>
           <div className="panel tool-panel">
             <article className="tool">
-              <span className="stage">For an idea</span>
+              <span className="mark-tile"><Glyph name="spark" tilt={-4} /></span>
               <h3>Stellar</h3>
               <p className="what">Validate a business idea before money is spent</p>
               <ul className="checklist">
@@ -62,7 +80,7 @@ export default function PlatformPage() {
               <a className="btn btn-secondary" href={SITE.STELLAR_URL} target="_blank" rel="noopener">Test my idea</a>
             </article>
             <article className="tool">
-              <span className="stage">For a running business</span>
+              <span className="mark-tile"><Glyph name="compass" tilt={5} /></span>
               <h3>Beacon</h3>
               <p className="what">Assess business health and know what to fix first</p>
               <ul className="checklist">
@@ -74,7 +92,7 @@ export default function PlatformPage() {
               <a className="btn btn-primary" href={SITE.BEACON_URL} target="_blank" rel="noopener">Check my business</a>
             </article>
             <article className="tool">
-              <span className="stage">For growth</span>
+              <span className="mark-tile"><Glyph name="megaphone" tilt={-5} /></span>
               <h3>Luna</h3>
               <p className="what">An execution-ready marketing plan</p>
               <ul className="checklist">
@@ -93,8 +111,7 @@ export default function PlatformPage() {
       <section className="on-card">
         <div className="container split">
           <div>
-            <span className="kicker">Why GDI is different</span>
-            <h2>Built to be trusted and acted on</h2>
+            <h2>Built to be <Glyph name="shield" tilt={-5} word="trusted" /> and <Glyph name="bolt" tilt={5} word="acted on" /></h2>
           </div>
           <div className="rows">
             <div className="row"><h4>Decisions, not just answers</h4><p>Outputs are ranked actions with the reasoning shown.</p></div>
@@ -108,7 +125,6 @@ export default function PlatformPage() {
       <section>
         <div className="container narrow">
           <div className="section-head">
-            <span className="kicker">Questions</span>
             <h2>Good to know</h2>
           </div>
           <div className="faq">

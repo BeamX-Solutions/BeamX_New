@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Glyph } from "@/components/Glyph";
 import { SITE } from "@/lib/site";
 
 export function Cta() {
@@ -7,8 +8,7 @@ export function Cta() {
       <div className="container">
         <div className="cta-inner">
           <div>
-            <span className="kicker">Every move counts</span>
-            <h2>Tell us where you are and where you want to be</h2>
+            <h2>Tell us where you are <Glyph name="pin" tilt={-6} /> and where you want to <Glyph name="flag" tilt={6} word="be" /></h2>
             <p>Start with a free 30-minute call. We&apos;ll learn your goals, numbers and constraints, and tell you honestly where we&apos;d start.</p>
           </div>
           <div className="actions">

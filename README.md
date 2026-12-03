@@ -22,6 +22,6 @@ Search the source for `TODO` to find each item:
 - Beacon's new URL (`BEACON_URL` in `lib/site.ts`; it currently points to the old site's /products/beacon)
 - Vision statement, diagnostic length, platform pricing model, US package prices
 - University of Nigeria partnership details, Foundation impact numbers
-- CAC RC number, US entity name and Delaware address, LinkedIn URL
+- US entity name and Delaware address, LinkedIn URL
 - A form service for the contact form (it currently opens the visitor's email app)
 - A higher-resolution founder photo (the current one is 345×230)

@@ -33,7 +33,6 @@ export function ContactForm() {
           <select name="interest">
             <option>Consulting</option>
             <option>GDI Platform (Beacon, Luna, Stellar)</option>
-            <option>US Expansion</option>
             <option>BeamX Foundation</option>
             <option>Something else</option>
           </select>

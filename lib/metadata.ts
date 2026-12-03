@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const HOME_TITLE = "BeamX Solutions | Decision intelligence for growing businesses";
+const HOME_TITLE = "BeamX Solutions | Business consulting that builds what it recommends";
 
 // Pass `null` as the title for the home page.
 export function pageMetadata(title: string | null, description: string): Metadata {

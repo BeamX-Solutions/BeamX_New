@@ -1,12 +1,24 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
+import { AssessmentReport } from "@/components/AssessmentReport";
 import { Cta } from "@/components/Cta";
+import { Glyph } from "@/components/Glyph";
 import { Icon } from "@/components/Icon";
+import { TrustedBy } from "@/components/TrustedBy";
+import { MethodSteps } from "@/components/MethodSteps";
+import { Photo } from "@/components/Photo";
+import { RotatingWord } from "@/components/RotatingWord";
+import { Scribble } from "@/components/Scribble";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
 
+// Split a sentence into word spans so the statement can light up line by line.
+const words = (text: string) =>
+  text.split(" ").map((w, i) => <span key={i} className="w">{w} </span>);
+
 export const metadata = pageMetadata(
   null,
-  "BeamX helps organizations make better decisions with data, AI, marketing and technology, then builds and runs what it recommends. Consulting, the GDI decision platform and US expansion support, from Lagos and the US.",
+  "BeamX is a business consulting company. We review how your business runs, recommend the next steps, build them with our own teams, then track the results and improve them.",
 );
 
 export default function HomePage() {
@@ -14,122 +26,94 @@ export default function HomePage() {
     <main id="main">
       <section className="hero">
         <div className="container">
-          <div className="hero-grid">
-            <div className="enter">
-              <span className="kicker">Decision intelligence and consulting, in Lagos and the US</span>
-              <h1 style={{ maxWidth: "15ch" }}>We turn your numbers into decisions, then help you carry them out</h1>
-              <p className="lede">BeamX pulls your data, market and operations into one picture, ranks what to do next by impact, then builds, launches and runs it with you. You get a report every week.</p>
-              <div className="actions">
-                <a className="btn btn-primary" href={SITE.CALENDLY} target="_blank" rel="noopener">Book a free call</a>
-                <Link className="btn btn-secondary" href="/platform">See the GDI tools</Link>
-              </div>
-              <p className="hero-note">Free 30-minute call, in Lagos and US time zones</p>
+          <div className="hero-copy enter">
+            <h1>
+              <span className="line">
+                We review your{" "}
+                <RotatingWord
+                  items={[
+                    { word: "business", icon: "building" },
+                    { word: "operations", icon: "layers" },
+                    { word: "income", icon: "coins" },
+                    { word: "marketing", icon: "megaphone" },
+                    { word: "systems", icon: "code" },
+                  ]}
+                />,
+              </span>{" "}
+              <span className="line"><span className="quiet">plan the</span> next <Glyph name="flag" tilt={6} word="steps" /></span>{" "}
+              <span className="line"><span className="quiet">and</span> carry them out</span>
+            </h1>
+            <p className="lede">BeamX is a business consulting company. We look at how you operate and how money comes in, recommend what to do next, then our own teams build it, track it and keep improving it.</p>
+            <div className="actions">
+              <a className="btn btn-primary" href={SITE.CALENDLY} target="_blank" rel="noopener">Book a free call</a>
+              <Link className="btn btn-secondary" href="/platform">See the GDI tools</Link>
             </div>
+            <p className="hero-note">Free 30-minute call, in Lagos and US time zones</p>
+          </div>
 
-            {/* Moment: the weekly Beacon report. Illustrative data. */}
-            <div className="report enter enter-2" role="img" aria-label="Illustrative Beacon weekly decision report: health scores for finance 72, digital 48, operations 81 and growth 64, and three decisions ranked by impact.">
-              <div aria-hidden="true">
-                <div className="report-head">
-                  <h3>Beacon weekly decision report</h3>
-                  <span className="meta">Week of 30 Nov 2026</span>
-                </div>
-                <div className="report-scores">
-                  <div className="score"><span>Finance</span><strong>72</strong><div className="bar"><i style={{ width: "72%" }}></i></div></div>
-                  <div className="score low"><span>Digital</span><strong>48</strong><div className="bar"><i style={{ width: "48%" }}></i></div></div>
-                  <div className="score"><span>Operations</span><strong>81</strong><div className="bar"><i style={{ width: "81%" }}></i></div></div>
-                  <div className="score"><span>Growth</span><strong>64</strong><div className="bar"><i style={{ width: "64%" }}></i></div></div>
-                </div>
-                <div className="report-list-head">
-                  <h4>What to fix first</h4>
-                  <span className="meta">3 of 9</span>
-                </div>
-                <ol className="report-list">
-                  <li><span className="rank top">01</span><span>Capture every lead from WhatsApp and the website<small>Most enquiries are never followed up</small></span><span className="impact">High impact</span></li>
-                  <li><span className="rank">02</span><span>Reconcile POS, stock and cash every week<small>Closes the gap between sales and banked cash</small></span><span className="impact">High impact</span></li>
-                  <li><span className="rank">03</span><span>Monthly KPI review with leadership<small>Five numbers, one page, one meeting</small></span><span className="impact">Medium</span></li>
-                </ol>
-                <p className="report-foot mb-0">GDI recommends, you decide. The BeamX team can help you act.</p>
-              </div>
+          {/* Moment: the business assessment report, set on a stage below the promise. */}
+          <div className="hero-stage enter enter-2">
+            <Scribble dir="down">it starts with a review like this</Scribble>
+            <div className="stage-frame">
+              <AssessmentReport />
             </div>
           </div>
 
           {/* TODO: client names need written approval before going live (see company profile). */}
-          <div className="trust">
-            <p>Working with</p>
-            <ul>
-              <li>Perficient</li>
-              <li>Nigerian Bar Association, Anaocha</li>
-              <li>Maple Maven Designs</li>
-              <li>University of Ibadan</li>
-            </ul>
-            <span className="count"><span className="figure">200+</span> businesses served by Beacon and Luna</span>
-          </div>
+          <TrustedBy />
         </div>
       </section>
 
       <section className="on-card">
         <div className="container">
-          <p className="statement">Most firms either advise or sell you a tool. <span>BeamX does both. Our consultants build the platforms, run the campaigns and deliver the reports, and our GDI platform puts that same thinking into software.</span></p>
+          <p className="statement">{words("Most firms either advise or sell you a tool.")}<span>{words("We review your business, hand each next step to the team that can build it, then track what happens and improve it.")}</span></p>
         </div>
       </section>
 
       <section>
         <div className="container">
           <div className="section-head">
-            <span className="kicker">One method for everything we do</span>
-            <h2>See, decide, act</h2>
-            <p>Clients kept asking the same question after every report: "So what do we do now?" So we stopped stopping at the report.</p>
+            <h2><span className="nw">Review<Glyph name="eye" tilt={-6} />,</span> <span className="nw">recommend<Glyph name="fork" tilt={5} />,</span> <span className="nw">build<Glyph name="code" tilt={-4} />,</span> <Glyph name="trend" tilt={5} word="track" /></h2>
+            <p>Then we go again. What the results show us shapes the next step.</p>
           </div>
-          <div className="method">
-            <div className="method-step">
-              <span className="rank">01</span>
-              <h3>See</h3>
-              <p>We pull your data, market and operations into one clear picture, so everyone is looking at the same numbers.</p>
-            </div>
-            <div className="method-step">
-              <span className="rank">02</span>
-              <h3>Decide</h3>
-              <p>We turn that picture into a short list of decisions, ranked by impact, with the trade-offs spelled out.</p>
-            </div>
-            <div className="method-step">
-              <span className="rank">03</span>
-              <h3>Act</h3>
-              <p>We build, launch and run what was decided, then report on it until it works.</p>
-            </div>
-          </div>
+          <MethodSteps />
         </div>
       </section>
 
       <section className="on-card">
         <div className="container">
           <div className="section-head">
-            <span className="kicker">What we do</span>
-            <h2>Four ways to work with BeamX</h2>
-            <p>Hire the team, use the software, expand into the US, or learn with us for free. Each one runs on the same method.</p>
+            <h2><span className="quiet">Three ways to</span> work with <Glyph name="layers" tilt={-5} word="BeamX" /></h2>
           </div>
-          <div className="ledger">
-            <Link className="ledger-row" href="/consulting">
-              <span className="rank">01</span>
-              <div><h3>Consulting</h3><p className="for">For SMEs, growing brands and professional associations</p></div>
-              <p>Data, AI, marketing, technology and strategy work that ends in a decision, plus the team to carry it out. Projects, retainers or fractional leadership.</p>
+          <div className="bento bento-3">
+            <Link className="bento-card" href="/consulting" data-reveal>
+              <Photo src="/assets/home/consulting.jpg" alt="Three colleagues talking through a plan at a meeting table" need="BeamX team working with a client, at a table or whiteboard" />
+              <div className="bento-copy">
+                <h3>Consulting</h3>
+                <p>We review your business, then build what it needs.</p>
+              </div>
               <span className="go"><Icon name="arrow" /></span>
             </Link>
-            <Link className="ledger-row" href="/platform">
-              <span className="rank">02</span>
-              <div><h3>GDI Platform</h3><p className="for">For founders and business owners at every stage</p></div>
-              <p>Beacon, Luna and Stellar, AI decision tools that turn your business context into clear, prioritized next steps.</p>
+            <Link className="bento-card" href="/platform" data-reveal>
+              <span className="bento-visual" aria-hidden="true">
+                <span className="mini-apps">
+                  <span className="mini-app"><Glyph name="compass" tilt={-6} tone="sky" /><b>Beacon</b><small>Health check</small></span>
+                  <span className="mini-app"><Glyph name="megaphone" tilt={4} tone="sky" /><b>Luna</b><small>Marketing plan</small></span>
+                  <span className="mini-app"><Glyph name="spark" tilt={-3} tone="sky" /><b>Stellar</b><small>Idea test</small></span>
+                </span>
+              </span>
+              <div className="bento-copy">
+                <h3>GDI Platform</h3>
+                <p>Get your next steps from software, without a full consultation.</p>
+              </div>
               <span className="go"><Icon name="arrow" /></span>
             </Link>
-            <Link className="ledger-row" href="/us-expansion">
-              <span className="rank">03</span>
-              <div><h3>US Expansion</h3><p className="for">For Nigerian and African businesses entering the US, from 1 December 2026</p></div>
-              <p>Delaware incorporation, compliance support and US go-to-market, with one partner that operates in both markets.</p>
-              <span className="go"><Icon name="arrow" /></span>
-            </Link>
-            <Link className="ledger-row" href="/foundation">
-              <span className="rank">04</span>
-              <div><h3>BeamX Foundation</h3><p className="for">For students and recent graduates in Nigeria</p></div>
-              <p>Free training, mentorship, competitions and fellowships in data, marketing and business, run with universities.</p>
+            <Link className="bento-card" href="/foundation" data-reveal>
+              <Photo src="/assets/home/teaching.jpg" alt="A teacher explaining an equation on a whiteboard" need="Students at a BeamX workshop or the University of Ibadan keynote" />
+              <div className="bento-copy">
+                <h3>BeamX Foundation</h3>
+                <p>Free, practical training for students.</p>
+              </div>
               <span className="go"><Icon name="arrow" /></span>
             </Link>
           </div>
@@ -139,83 +123,99 @@ export default function HomePage() {
       <section>
         <div className="container">
           <div className="section-head">
-            <span className="kicker">The GDI platform</span>
-            <h2>A decision tool for each stage of your business</h2>
-            <p>Each tool follows a structured business method, so results are consistent and explainable. Answer a few questions, get a ranked plan.</p>
+            <h2><span className="quiet">Prefer to start on your own?</span> Pick the tool for your <Glyph name="trend" tilt={6} word="stage" /></h2>
           </div>
-          <div className="tools">
-            <article className="card tool lead">
-              <span className="stage">For a running business</span>
-              <h3>Beacon</h3>
-              <p className="what">A health check across finance, digital maturity, operations and growth</p>
-              <p className="gets">You get a score for each area and a ranked list of what to fix first, like the report at the top of this page.</p>
-              <ul className="checklist">
-                <li>Finance</li>
-                <li>Digital maturity</li>
-                <li>Operations</li>
-                <li>Growth</li>
-              </ul>
-              <a className="btn btn-primary" href={SITE.BEACON_URL} target="_blank" rel="noopener">Check my business</a>
-            </article>
-            <div className="tools-side">
-              <article className="card tool">
-                <span className="stage">For an idea</span>
+          <div className="bento bento-tools">
+            <a className="bento-card wide" href={SITE.BEACON_URL} target="_blank" rel="noopener" data-reveal>
+              <span className="bento-visual" aria-hidden="true">
+                <span className="mini-score">
+                  {[["Finance", 72], ["Digital", 48], ["Operations", 81], ["Growth", 64]].map(([k, v], i) => (
+                    <span key={k} className={`mini-score-row${Number(v) < 50 ? " low" : ""}`}>
+                      <span>{k}</span>
+                      <span className="bar"><i style={{ width: `${v}%`, "--i": i } as CSSProperties} /></span>
+                      <b className="figure">{v}</b>
+                    </span>
+                  ))}
+                </span>
+              </span>
+              <div className="bento-copy">
+                <h3>Beacon</h3>
+                <p>A health score for each part of the business, and what to fix first.</p>
+              </div>
+              <span className="link">Check my business <Icon name="arrow" /></span>
+            </a>
+            <a className="bento-card" href={SITE.STELLAR_URL} target="_blank" rel="noopener" data-reveal>
+              <span className="bento-visual" aria-hidden="true">
+                <span className="mini-verdict">
+                  <span className="meta">Idea</span>
+                  <b>Meal prep delivery, Lekki</b>
+                  <span className="mini-checks">
+                    <span className="ok">Demand</span>
+                    <span className="ok">Margin</span>
+                    <span className="warn">Competition</span>
+                  </span>
+                </span>
+              </span>
+              <div className="bento-copy">
                 <h3>Stellar</h3>
-                <p className="gets">Validates an idea before money is spent: viability, competition, revenue potential and the questions to answer before launch.</p>
-                <a className="link" href={SITE.STELLAR_URL} target="_blank" rel="noopener">Test my idea <Icon name="arrow" /></a>
-              </article>
-              <article className="card tool">
-                <span className="stage">For growth</span>
+                <p>Test an idea before you spend on it.</p>
+              </div>
+              <span className="link">Test my idea <Icon name="arrow" /></span>
+            </a>
+            <a className="bento-card" href={SITE.LUNA_URL} target="_blank" rel="noopener" data-reveal>
+              <span className="bento-visual" aria-hidden="true">
+                <span className="mini-cal">
+                  <span className="meta">Content calendar · Week 1</span>
+                  <span className="mini-cal-grid">
+                    {[["Mon", ["Reel"]], ["Tue", ["Post"]], ["Wed", ["Reel", "Post"]], ["Thu", []], ["Fri", ["Promo"]]].map(([d, items]) => (
+                      <span key={d as string} className="mini-cal-day">
+                        {d as string}
+                        {(items as string[]).map((t) => <i key={t} className={t.toLowerCase()}>{t}</i>)}
+                      </span>
+                    ))}
+                  </span>
+                </span>
+              </span>
+              <div className="bento-copy">
                 <h3>Luna</h3>
-                <p className="gets">An execution-ready marketing plan: target market, core message, channels, a content calendar and weekly KPIs. Based on the one-page marketing plan method popularized by Allan Dib.</p>
-                <a className="link" href={SITE.LUNA_URL} target="_blank" rel="noopener">Build my plan <Icon name="arrow" /></a>
-              </article>
-            </div>
+                <p>A marketing plan with a content calendar and weekly KPIs.</p>
+              </div>
+              <span className="link">Build my plan <Icon name="arrow" /></span>
+            </a>
           </div>
         </div>
       </section>
 
       {/* TODO: client names need written approval; add verified results where the profile says [ADD VERIFIED RESULT]. */}
-      <section className="on-card">
-        <div className="container">
-          <div className="section-head">
-            <span className="kicker">Selected work</span>
-            <h2>We build and run what we recommend</h2>
+      <section className="proof-band">
+        <div className="container proof">
+          <div className="proof-copy">
+            <h2>We <Glyph name="code" tilt={-5} word="build" /> and <Glyph name="trend" tilt={5} word="run" /> <span className="quiet">what we recommend</span></h2>
+            <p className="lede">Advice is not enough. The company that plans the work also does it, and stays to see if it's working.</p>
+            <ul className="ticks">
+              <li>Strategy, development and marketing in one company</li>
+              <li>Results tracked every week, and the plan adjusted</li>
+              <li>Rooted in Nigeria, operating in the US</li>
+              <li>AI does the analysis, people make the call</li>
+            </ul>
+            <Link className="btn btn-secondary" href="/work">See our work</Link>
           </div>
-          <div className="ledger">
-            <Link className="ledger-row" href="/work#perficient">
-              <span className="rank">01</span>
-              <div><h3>Perficient</h3><p className="for">Premium chauffeur and logistics, Abuja and Lagos</p></div>
-              <p>A fully automated December advance-booking campaign that reached 7,000 people. We're now their fractional marketing team.</p>
-              <span className="go"><Icon name="arrow" /></span>
+          <div className="proof-stack">
+            <Link className="proof-card" href="/work#perficient" style={{ "--tilt": "-3deg" } as CSSProperties}>
+              <Photo src="/assets/home/perficient.jpg" alt="" need="Perficient: a chauffeur car or the December campaign creative" ratio="16 / 10" />
+              <span className="meta">Perficient</span>
+              <strong><span className="figure">7,000</span> people reached by one automated campaign</strong>
             </Link>
-            <Link className="ledger-row" href="/work#nba-anaocha">
-              <span className="rank">02</span>
-              <div><h3>Nigerian Bar Association, Anaocha Branch</h3><p className="for">Professional association</p></div>
-              <p>A membership portal and a remuneration portal aligned with the Legal Practitioners Remuneration Order 2023, under a formal SLA.</p>
-              <span className="go"><Icon name="arrow" /></span>
+            <Link className="proof-card" href="/work#nba-anaocha" style={{ "--tilt": "2.5deg" } as CSSProperties}>
+              <Photo src="/assets/home/nba-anaocha.jpg" alt="" need="NBA Anaocha: a branch event, or a screenshot of the member portal" ratio="16 / 10" />
+              <span className="meta">NBA Anaocha Branch</span>
+              <strong>Two member portals, run under a formal SLA</strong>
             </Link>
-            <Link className="ledger-row" href="/work#maple-maven">
-              <span className="rank">03</span>
-              <div><h3>Maple Maven Designs</h3><p className="for">Interior design studio</p></div>
-              <p>Org design, SOPs, approval workflows and internal controls for a studio slowed by late approvals and rework.</p>
-              <span className="go"><Icon name="arrow" /></span>
+            <Link className="proof-card" href="/work#maple-maven" style={{ "--tilt": "-1.5deg" } as CSSProperties}>
+              <Photo src="/assets/home/maple-maven.jpg" alt="" need="Maple Maven Designs: the studio or a finished interior" ratio="16 / 10" />
+              <span className="meta">Maple Maven Designs</span>
+              <strong>Approvals, SOPs and controls for a growing studio</strong>
             </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="on-navy">
-        <div className="container">
-          <div className="section-head">
-            <span className="kicker">Why clients choose BeamX</span>
-            <h2>Advice is not enough</h2>
-          </div>
-          <div className="reasons">
-            <div className="reason"><h4>We build what we recommend</h4><p>Strategy, software and campaigns from one team, so nothing gets lost in the handover.</p></div>
-            <div className="reason"><h4>We report every week</h4><p>You always know what changed, why it changed, and what the next move is.</p></div>
-            <div className="reason"><h4>We know both markets</h4><p>Rooted in Nigeria and operating in the US, with local payments, channels and realities built in.</p></div>
-            <div className="reason"><h4>AI with a human in charge</h4><p>Our platform does the analysis. Leaders make the call, and our consultants help carry it out.</p></div>
           </div>
         </div>
       </section>
@@ -224,13 +224,11 @@ export default function HomePage() {
         <div className="container founder">
           <img src="/assets/obinna-headshot.jpeg" alt="Obinna Nweke, Founder and CEO of BeamX Solutions" width="345" height="230" loading="lazy" />
           <div>
-            <span className="kicker">Led by a decision scientist</span>
             <blockquote>Small, well-made decisions compound into growth</blockquote>
             <p className="who"><strong>Obinna Nweke</strong>, Founder and CEO. Formerly Decision Scientist at The Marketing Store Worldwide, supporting campaigns for McDonald's, T-Mobile and Samsung.</p>
             <ul className="creds">
               <li>MS Applied Statistics and Decision Analytics</li>
               <li>MBA, Artificial Intelligence</li>
-              <li>CIM Chartered Marketer</li>
             </ul>
             <p className="mt-32 mb-0"><Link className="link" href="/about">About BeamX and the team <Icon name="arrow" /></Link></p>
           </div>
@@ -238,18 +236,18 @@ export default function HomePage() {
       </section>
 
       <section>
-        <div className="container split">
+        <div className="container split center">
+          <Photo src="/assets/home/teaching.jpg" alt="A teacher explaining an equation on a whiteboard" need="University of Ibadan keynote or award, or students in a BeamX session" ratio="5 / 4" />
           <div>
-            <span className="kicker">BeamX Foundation</span>
-            <h2>Share what we know</h2>
-            <p className="lede">Our not-for-profit arm partners with universities to give students free, practical training in data, marketing and business, and a path into their first role.</p>
+            <h2>Share <Glyph name="book" tilt={6} word="what we know" /></h2>
+            <p className="lede">Free, practical training for students, run with universities.</p>
+            <ul className="pills">
+              <li>Free training</li>
+              <li>Competitions</li>
+              <li>Fellowship</li>
+              <li>Keynotes</li>
+            </ul>
             <Link className="link" href="/foundation">Programs and how to support them <Icon name="arrow" /></Link>
-          </div>
-          <div className="rows">
-            <div className="row"><h4>Free training</h4><p>Workshops and courses in data, analytics, marketing and strategy</p></div>
-            <div className="row"><h4>Competitions</h4><p>Case and analytics challenges built on real business problems</p></div>
-            <div className="row"><h4>Fellowship</h4><p>A selective program with mentorship and real project work</p></div>
-            <div className="row"><h4>Keynotes</h4><p>Guest lectures for partner departments and student bodies</p></div>
           </div>
         </div>
       </section>

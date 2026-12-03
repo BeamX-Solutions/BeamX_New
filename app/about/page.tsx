@@ -1,19 +1,31 @@
 import { Cta } from "@/components/Cta";
 import { pageMetadata } from "@/lib/metadata";
+import { Icon } from "@/components/Icon";
+import { Glyph } from "@/components/Glyph";
+import { Rebus } from "@/components/Rebus";
 
 export const metadata = pageMetadata(
   "About",
-  "BeamX Solutions is a business consulting and decision intelligence company founded in Lagos in 2023, now operating in Nigeria and the United States.",
+  "BeamX Solutions is a business consulting company that builds what it recommends. Founded in Lagos in 2023, now operating in Nigeria and the United States.",
 );
 
 export default function AboutPage() {
   return (
     <main id="main">
       <section className="page-hero">
-        <div className="container">
-          <span className="kicker">About BeamX</span>
-          <h1>We started as analysts and stopped stopping at the report</h1>
-          <p className="lede">BeamX began as a data analytics consultancy in Lagos. Clients kept asking the same question after every report: "So what do we do now?" So we started building the platforms, running the campaigns and sitting in the room when decisions were made. Then we turned that way of working into software, the GDI platform, so more businesses could use it.</p>
+        <div className="container hero-split">
+          <div className="hero-text">
+            <h1>We started as <Glyph name="chart" tilt={-6} word="analysts" /> <span className="quiet">and stayed to do the</span> <Glyph name="code" tilt={5} word="work" /></h1>
+            <p className="lede">BeamX began as a data analytics consultancy in Lagos. Clients kept asking the same question after every report: "So what do we do now?" So we started building the platforms, running the campaigns and sitting in the room when decisions were made. Today we're a business consulting company, and the GDI platform puts the same way of working into software.</p>
+          </div>
+          <Rebus
+            label="A report, plus the question what now, equals BeamX"
+            pieces={[
+              { note: "a report", art: <Icon name="chart" /> },
+              { note: "said every client", tone: "hot", art: <span className="hand rebus-say">So what do we do now?</span> },
+              { note: "that's how we got here", tone: "paper", art: <img src="/assets/logo-colour.png" alt="" /> },
+            ]}
+          />
         </div>
       </section>
 
@@ -32,13 +44,13 @@ export default function AboutPage() {
         <div className="container split">
           <div>
             <span className="kicker">Mission</span>
-            <h2>Help organizations make better decisions, faster</h2>
+            <h2>Help organizations make better <Glyph name="target" tilt={-5} word="decisions," /> faster</h2>
             <p className="muted mb-0">With data, AI, marketing and technology.</p>
           </div>
           <div>
             <span className="kicker">Vision</span>
             {/* TODO: vision statement marked [CONFIRM] in the company profile. */}
-            <h2>A generation of African businesses that grow on clarity, not guesswork</h2>
+            <h2>A generation of African businesses that <Glyph name="trend" tilt={5} word="grow" /> on clarity, not guesswork</h2>
             <p className="muted mb-0">At home and abroad.</p>
           </div>
         </div>
@@ -47,8 +59,7 @@ export default function AboutPage() {
       <section>
         <div className="container split">
           <div>
-            <span className="kicker">Values</span>
-            <h2>What we hold ourselves to</h2>
+            <h2>What we hold <Glyph name="shield" tilt={-5} word="ourselves to" /></h2>
           </div>
           <div className="rows">
             <div className="row"><h4>Every move counts</h4><p>Small, well-made decisions compound into growth.</p></div>
@@ -64,14 +75,12 @@ export default function AboutPage() {
         <div className="container founder">
           <img src="/assets/obinna-headshot.jpeg" alt="Obinna Nweke, Founder and CEO of BeamX Solutions" width="345" height="230" loading="lazy" />
           <div>
-            <span className="kicker">Leadership</span>
             <h2>Obinna Nweke, Founder and CEO</h2>
             <p className="muted">Obinna has spent about 8 years helping businesses acquire customers and grow, working where marketing, analytics and finance meet. He was a Decision Scientist at The Marketing Store Worldwide, supporting campaigns for McDonald's, T-Mobile and Samsung. Earlier, he was CMO of Buildzone Housing Solutions, where he built and launched the brand across multiple states, and worked in marketing technology at Netcore Cloud, training banks and businesses across Africa on marketing automation. He began his career in digital marketing at WSI Axon, where he led several marketing campaigns.</p>
             <ul className="creds">
               <li>MS Applied Statistics and Decision Analytics, Western Illinois University</li>
               <li>MBA in Artificial Intelligence, Nexford University</li>
               <li>BSc Marketing, Nnamdi Azikiwe University</li>
-              <li>CIM Chartered Marketer</li>
               <li>Executive education, Lagos Business School, Pan-Atlantic University</li>
             </ul>
           </div>
@@ -81,8 +90,7 @@ export default function AboutPage() {
       <section>
         <div className="container split">
           <div>
-            <span className="kicker">The team</span>
-            <h2>Eight people, two markets</h2>
+            <h2>Eight <Glyph name="users" tilt={-5} word="people," /> two <Glyph name="globe" tilt={5} word="markets" /></h2>
             <p className="lede mb-0">A team across strategy, data, engineering and marketing, working between Nigeria and the US.</p>
           </div>
           <div>
@@ -90,9 +98,9 @@ export default function AboutPage() {
               <table>
                 <thead><tr><th scope="col">Entity</th><th scope="col">Jurisdiction</th></tr></thead>
                 <tbody>
-                  {/* TODO: add CAC RC number for BeamX Solutions Ltd, and the US entity once incorporated. */}
+                  {/* TODO: add the US entity once incorporated. */}
                   <tr><td><strong>BeamX Solutions Ltd</strong></td><td>Nigeria</td></tr>
-                  <tr><td><strong>BeamX Technology Foundation</strong><br /><span className="meta">CAC Incorporated Trustees, no. 9802486</span></td><td>Nigeria</td></tr>
+                  <tr><td><strong>BeamX Technology Foundation</strong></td><td>Nigeria</td></tr>
                 </tbody>
               </table>
             </div>

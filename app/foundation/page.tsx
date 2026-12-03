@@ -3,6 +3,8 @@ import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/Icon";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
+import { Glyph } from "@/components/Glyph";
+import { Rebus } from "@/components/Rebus";
 
 export const metadata = pageMetadata(
   "BeamX Foundation",
@@ -13,22 +15,30 @@ export default function FoundationPage() {
   return (
     <main id="main">
       <section className="page-hero">
-        <div className="container">
-          <span className="kicker">BeamX Foundation, our not-for-profit arm</span>
-          <h1>Free, practical training for students in data, marketing and business</h1>
-          <p className="lede">We partner with universities to teach what we use every day, and to give students a path into their first role.</p>
-          <div className="actions">
-            <Link className="btn btn-primary" href="/contact">Partner with us</Link>
-            <a className="btn btn-secondary" href="#support">Fund a cohort</a>
+        <div className="container hero-split">
+          <div className="hero-text">
+            <h1>Free, practical <Glyph name="cap" tilt={-6} word="training" /> for students <span className="quiet">in data, marketing and business</span></h1>
+            <p className="lede">We partner with universities to teach what we use every day, and to give students a path into their first role.</p>
+            <div className="actions">
+              <Link className="btn btn-primary" href="/contact">Partner with us</Link>
+              <a className="btn btn-secondary" href="#support">Fund a cohort</a>
+            </div>
           </div>
+          <Rebus
+            label="Students, plus free training, equals a path into a first role"
+            pieces={[
+              { note: "students", art: <Icon name="cap" /> },
+              { note: "free training", photo: "/assets/home/teaching.jpg" },
+              { note: "a path into a first role", tone: "hot", art: <><Icon name="book" /><Icon name="users" /><Icon name="flag" /></> },
+            ]}
+          />
         </div>
       </section>
 
       <section className="on-card">
         <div className="container split">
           <div>
-            <span className="kicker">Programs</span>
-            <h2>Share what we know</h2>
+            <h2>Share <Glyph name="book" tilt={6} word="what we know" /></h2>
             <p className="lede mb-0">Everything is free for students. Programs are built on real business problems from our consulting work.</p>
           </div>
           <div className="rows">
@@ -45,8 +55,7 @@ export default function FoundationPage() {
       <section>
         <div className="container">
           <div className="section-head">
-            <span className="kicker">University partners</span>
-            <h2>Working with universities</h2>
+            <h2>Working with <Glyph name="building" tilt={-5} word="universities" /></h2>
           </div>
           <div className="split">
             <div className="card" style={{ padding: "32px" }}>
@@ -68,14 +77,12 @@ export default function FoundationPage() {
       <section id="support" className="on-card">
         <div className="container split">
           <div>
-            <span className="kicker">Support the Foundation</span>
-            <h2>Fund the next cohort</h2>
+            <h2>Fund the next <Glyph name="users" tilt={5} word="cohort" /></h2>
             <p className="lede">We're seeking grants and sponsorships to fund new cohorts, competitions and fellowships. Every funder receives a report on every program they support.</p>
             <a className="btn btn-primary" href={`mailto:${SITE.EMAIL}?subject=Supporting%20the%20BeamX%20Foundation`}>Talk to us about funding</a>
           </div>
           <div className="rows">
-            <div className="row"><h4>Registered as</h4><p>BeamX Technology Foundation (Incorporated Trustees)</p></div>
-            <div className="row"><h4>CAC registration</h4><p><span className="mono">9802486</span>, August 2026</p></div>
+            <div className="row"><h4>Full name</h4><p>BeamX Technology Foundation</p></div>
             <div className="row"><h4>Relationship</h4><p>The not-for-profit arm of BeamX Solutions</p></div>
           </div>
         </div>

@@ -2,6 +2,8 @@ import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/Icon";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
+import { Glyph } from "@/components/Glyph";
+import { Rebus } from "@/components/Rebus";
 
 export const metadata = pageMetadata(
   "Contact",
@@ -12,10 +14,20 @@ export default function ContactPage() {
   return (
     <main id="main">
       <section className="page-hero">
-        <div className="container">
-          <span className="kicker">Contact</span>
-          <h1>Tell us where you are and where you want to be</h1>
-          <p className="lede">The fastest way to start is a free 30-minute call. Prefer to write? Send a message and we'll get back to you.</p>
+        <div className="container hero-split">
+          <div className="hero-text">
+            <h1>Tell us where you are <Glyph name="pin" tilt={-6} /> <span className="quiet">and where you want to</span> <Glyph name="flag" tilt={6} word="be" /></h1>
+            <p className="lede">The fastest way to start is a free 30-minute call. Prefer to write? Send a message and we'll get back to you.</p>
+          </div>
+          <Rebus
+            row
+            label="Where you are, plus a free call, gets you closer to where you want to be"
+            pieces={[
+              { note: "you, today", art: <Icon name="pin" /> },
+              { note: "a free call", tone: "paper", art: <Icon name="phone" /> },
+              { note: "a first step", tone: "hot", art: <Icon name="flag" /> },
+            ]}
+          />
         </div>
       </section>
 

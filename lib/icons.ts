@@ -23,6 +23,12 @@ export const ICONS = {
   trophy: "<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z\"/><path d=\"M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3\"/>",
   mic: "<rect x=\"9\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 10a7 7 0 0 0 14 0M12 17v4\"/>",
   whatsapp: "<path d=\"M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21Z\"/><path d=\"M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.3-1.8-.9-.8.8a4 4 0 0 1-2.3-2.3l.8-.8-.9-1.8L9 9.5Z\"/>",
+  eye: "<path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+  fork: "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"18\" cy=\"5\" r=\"2\"/><circle cx=\"12\" cy=\"20\" r=\"2\"/><path d=\"M6 7v2a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V7M12 13v5\"/>",
+  bolt: "<path d=\"M13 2 4 14h7l-1 8 9-12h-7l1-8Z\"/>",
+  box: "<path d=\"m21 8-9-5-9 5 9 5 9-5Z\"/><path d=\"M3 8v8l9 5 9-5V8M12 13v8\"/>",
+  coins: "<ellipse cx=\"9\" cy=\"7\" rx=\"6\" ry=\"3\"/><path d=\"M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7\"/><path d=\"M9 15v2c0 1.7 2.7 3 6 3s6-1.3 6-3v-5c0-1.7-2.7-3-6-3\"/>",
+  flag: "<path d=\"M5 21V4M5 4h11l-2 4 2 4H5\"/>",
 } as const;
 
 export type IconName = keyof typeof ICONS;
