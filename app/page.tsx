@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { AssessmentReport } from "@/components/AssessmentReport";
+import { BlogPosts } from "@/components/BlogPosts";
 import { Cta } from "@/components/Cta";
 import { Glyph } from "@/components/Glyph";
 import { Icon } from "@/components/Icon";
@@ -9,6 +10,7 @@ import { MethodSteps } from "@/components/MethodSteps";
 import { Photo } from "@/components/Photo";
 import { RotatingWord } from "@/components/RotatingWord";
 import { Scribble } from "@/components/Scribble";
+import { Testimonials } from "@/components/Testimonials";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
 
@@ -19,6 +21,7 @@ const words = (text: string) =>
 export const metadata = pageMetadata(
   null,
   "BeamX is a business consulting company. We review how your business runs, recommend the next steps, build them with our own teams, then track the results and improve them.",
+  "/",
 );
 
 export default function HomePage() {
@@ -126,7 +129,7 @@ export default function HomePage() {
             <h2><span className="quiet">Prefer to start on your own?</span> Pick the tool for your <Glyph name="trend" tilt={6} word="stage" /></h2>
           </div>
           <div className="bento bento-tools">
-            <a className="bento-card wide" href={SITE.BEACON_URL} target="_blank" rel="noopener" data-reveal>
+            <Link className="bento-card wide" href={SITE.BEACON_URL} data-reveal>
               <span className="bento-visual" aria-hidden="true">
                 <span className="mini-score">
                   {[["Finance", 72], ["Digital", 48], ["Operations", 81], ["Growth", 64]].map(([k, v], i) => (
@@ -143,7 +146,7 @@ export default function HomePage() {
                 <p>A health score for each part of the business, and what to fix first.</p>
               </div>
               <span className="link">Check my business <Icon name="arrow" /></span>
-            </a>
+            </Link>
             <a className="bento-card" href={SITE.STELLAR_URL} target="_blank" rel="noopener" data-reveal>
               <span className="bento-visual" aria-hidden="true">
                 <span className="mini-verdict">
@@ -220,6 +223,15 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section>
+        <div className="container">
+          <div className="section-head">
+            <h2>What changes after working with <Glyph name="trend" tilt={5} word="BeamX" /></h2>
+          </div>
+          <Testimonials />
+        </div>
+      </section>
+
       <section className="on-card">
         <div className="container founder">
           <img src="/assets/obinna-headshot.jpeg" alt="Obinna Nweke, Founder and CEO of BeamX Solutions" width="345" height="230" loading="lazy" />
@@ -251,6 +263,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <BlogPosts />
 
       <Cta />
     </main>

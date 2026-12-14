@@ -11,3 +11,8 @@ out/
 
 # Local Claude settings
 .claude/settings.local.json
+
+# Secrets and local env
+.env
+.env*.local
+.netlify/

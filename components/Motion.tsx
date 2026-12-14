@@ -21,6 +21,7 @@ const REVEAL = [
   ".pipe",
   ".founder > *",
   ".faq details",
+  ".quote",
   ".cta-inner",
   ".split > :not(:has(.row))", // columns of rows reveal row by row instead
   "[data-reveal]",
@@ -94,7 +95,30 @@ export function Motion() {
     );
     for (const el of [...els, ...counts, ...document.querySelectorAll<HTMLElement>(PLAY)]) io.observe(el);
 
-    return () => io.disconnect();
+    // Some blocks only appear later (a Beacon report, a form's confirmation).
+    // The CSS hides every reveal item until it's marked in, so watch for them
+    // too, or they would stay invisible.
+    const watch = (el: HTMLElement) => {
+      if (el.closest(".hero") || el.classList.contains("is-in")) return;
+      if (el.matches(REVEAL)) el.setAttribute("data-reveal", "");
+      io.observe(el);
+    };
+    const mo = new MutationObserver((records) => {
+      for (const r of records) {
+        for (const node of r.addedNodes) {
+          if (!(node instanceof HTMLElement)) continue;
+          const sel = `${REVEAL},${PLAY}`;
+          if (node.matches(sel)) watch(node);
+          node.querySelectorAll<HTMLElement>(sel).forEach(watch);
+        }
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
   }, [pathname]);
 
   return null;

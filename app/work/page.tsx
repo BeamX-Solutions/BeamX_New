@@ -4,10 +4,13 @@ import { Icon } from "@/components/Icon";
 import { pageMetadata } from "@/lib/metadata";
 import { Glyph } from "@/components/Glyph";
 import { Rebus } from "@/components/Rebus";
+import { Results } from "@/components/Results";
+import { Testimonials } from "@/components/Testimonials";
 
 export const metadata = pageMetadata(
   "Our Work",
-  "Selected BeamX work: an automated campaign for Perficient, digital infrastructure for the Nigerian Bar Association Anaocha Branch, and organization design for Maple Maven Designs.",
+  "Selected BeamX work: campaigns and a bookings channel for Perficient, digital infrastructure for the Nigerian Bar Association Anaocha Branch, structure and growth systems for Maple Maven Designs, and an insights platform for Affixdot.",
+  "/work",
 );
 
 export default function WorkPage() {
@@ -31,8 +34,9 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* TODO: every client name below needs written approval before going live.
-           Add verified results where marked in the company profile. */}
+      {/* TODO: every client name below needs written approval before going live
+           (testimonials and Affixdot are approved). The before/after results
+           come from the previous site's case studies: confirm them with each client. */}
       <section className="section-tight">
         <div className="container">
           <div className="cases">
@@ -48,6 +52,13 @@ export default function WorkPage() {
                 <div className="figures">
                   <div><strong>7,000</strong><span>people reached</span></div>
                 </div>
+                <p className="mt-32">It started with a bookings channel. Requests used to arrive only by phone and email, so leads slipped through. BeamX built a bookings page with instant quote requests, sent every lead straight to the sales team, and ran geo-targeted Google and social ads to fill it.</p>
+                <Results rows={[
+                  ["Online booking requests", "None, manual only", "50+ a month"],
+                  ["Time to respond to a lead", "24 to 48 hours", "Under 2 hours"],
+                  ["Ad click-through rate", "No ads", "4.2%"],
+                  ["Visitor-to-lead conversion", "No page", "12%"],
+                ]} />
               </div>
             </article>
 
@@ -71,10 +82,34 @@ export default function WorkPage() {
               </div>
               <div>
                 <h3>Structure for a growing studio</h3>
-                <p className="mb-0">Late approvals were causing project delays and rework. BeamX delivered an org design and org chart, SOPs, job descriptions, approval workflows and internal controls, then trained the team to run them.</p>
+                <p>Late approvals were causing project delays and rework. BeamX delivered an org design and org chart, SOPs, job descriptions, approval workflows and internal controls, then trained the team to run them.</p>
+                <p>Alongside the structure, we rebuilt how the studio wins work: a website built to convert enquiries, a CRM and invoicing system that tracks each client from first enquiry to payment, automated onboarding, a live KPI dashboard and monthly advisory sessions on pricing and positioning.</p>
+                <Results rows={[
+                  ["Lead conversion rate", "About 4%", "12%"],
+                  ["Quotes that close", "1 in 5", "1 in 2"],
+                  ["Client onboarding", "3 to 5 days", "Under 24 hours, automated"],
+                  ["Revenue visibility", "Manual and late", "Live dashboard"],
+                ]} />
               </div>
             </article>
 
+            <article className="case" id="affixdot">
+              <div>
+                <p className="client">Affixdot</p>
+                <p className="sector">Events and content platform</p>
+                <span className="meta">Analytics dashboard · Feedback system · Behavioural insights</span>
+              </div>
+              <div>
+                <h3>One view of a fast-growing platform</h3>
+                <p>Affixdot connects organizers with audiences through events and articles. It was growing quickly with data spread across tools and no view of what users did. BeamX built a real-time dashboard for engagement and event performance, automated surveys at key moments (including post-event and NPS), and a behavioural insights engine for funnels, retention and churn alerts.</p>
+                <Results rows={[
+                  ["Manual reporting time", "High", "75% less"],
+                  ["Performance tracking", "Manual", "Fully automated"],
+                  ["Organizers using the analytics", "No analytics", "90%"],
+                  ["Feedback response rate", "Low", "65% higher"],
+                ]} />
+              </div>
+            </article>
             <article className="case" id="gdi">
               <div>
                 <p className="client">GDI products</p>
@@ -94,7 +129,14 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* TODO: add 2 to 3 approved client testimonials (quote, name, title) as a section here. */}
+      <section className="on-card">
+        <div className="container">
+          <div className="section-head">
+            <h2>In their <Glyph name="mic" tilt={-5} word="words" /></h2>
+          </div>
+          <Testimonials />
+        </div>
+      </section>
 
       <Cta />
     </main>

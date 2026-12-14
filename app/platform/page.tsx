@@ -8,7 +8,8 @@ import { Rebus } from "@/components/Rebus";
 
 export const metadata = pageMetadata(
   "GDI Platform",
-  "GDI is BeamX consulting as software. Stellar, Beacon and Luna show you what to do next, without a full consultation. Used by 200+ businesses.",
+  "GDI is BeamX consulting as software. Stellar, Beacon and Luna show you what to do next, without a full consultation. Used by 200+ businesses. Beacon is free.",
+  "/platform",
 );
 
 export default function PlatformPage() {
@@ -89,7 +90,8 @@ export default function PlatformPage() {
                 <li>Health scores for operations and growth</li>
                 <li>A ranked list of what to fix first</li>
               </ul>
-              <a className="btn btn-primary" href={SITE.BEACON_URL} target="_blank" rel="noopener">Check my business</a>
+              <p className="muted" style={{ fontSize: "14px" }}>Free. Want a deeper advisory? <Link className="link" href="/platform/beacon#choose">Try Beacon Pro</Link>.</p>
+              <Link className="btn btn-primary" href={SITE.BEACON_URL}>Check my business</Link>
             </article>
             <article className="tool">
               <span className="mark-tile"><Glyph name="megaphone" tilt={-5} /></span>
@@ -108,6 +110,18 @@ export default function PlatformPage() {
         </div>
       </section>
 
+      <section className="section-tight">
+        <div className="container">
+          <div className="ledger">
+            <Link className="ledger-row" href="/platform/loan-approval-model">
+              <span className="rank">04</span>
+              <div><h3>Loan Approval Model</h3><p className="for">A sample model for lenders</p></div>
+              <p>Enter an applicant&apos;s details and see the approval probability in seconds. We build models like this on a lender&apos;s own data.</p>
+              <span className="go"><Icon name="arrow" /></span>
+            </Link>
+          </div>
+        </div>
+      </section>
       <section className="on-card">
         <div className="container split">
           <div>
@@ -131,7 +145,7 @@ export default function PlatformPage() {
             <details><summary>Does GDI make decisions for me?</summary><p>No. GDI recommends and the leader decides. It does the analysis and shows its reasoning so you can make the call with confidence.</p></details>
             <details><summary>Which tool should I start with?</summary><p>Have an idea you haven't launched? Start with Stellar. Running a business and not sure what to fix first? Start with Beacon. Ready to market better? Start with Luna.</p></details>
             <details><summary>Can someone help me act on the results?</summary><p>Yes. The same consultants who designed GDI can help you carry out the plan, as a project, a retainer or fractional leadership. <Link href="/consulting">See consulting</Link>.</p></details>
-            <details><summary>How much does it cost?</summary><p>Book a free call and we'll walk you through access options for Beacon, Luna and Stellar.</p></details>
+            <details><summary>How much does it cost?</summary><p>Beacon and Beacon Pro are free to use. Book a free call and we&apos;ll walk you through access options for Luna and Stellar.</p></details>
             {/* TODO: replace with pricing once the subscription model is confirmed. */}
           </div>
         </div>

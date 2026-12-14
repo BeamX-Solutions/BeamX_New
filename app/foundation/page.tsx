@@ -9,6 +9,7 @@ import { Rebus } from "@/components/Rebus";
 export const metadata = pageMetadata(
   "BeamX Foundation",
   "The BeamX Foundation partners with Nigerian universities to give students free, practical training in data, marketing and business, and a path into their first role.",
+  "/foundation",
 );
 
 export default function FoundationPage() {

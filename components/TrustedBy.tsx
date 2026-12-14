@@ -13,6 +13,7 @@ const CLIENTS: Client[] = [
   { name: "Perficient Logistics", href: "/work#perficient", tag: "Case study", logo: "/assets/clients/perficient.png", h: 40 },
   { name: "Nigerian Bar Association, Anaocha Branch", href: "/work#nba-anaocha", tag: "Case study", logo: "/assets/clients/nba.png", h: 46, label: "NBA Anaocha" },
   { name: "Maple Maven Design", href: "/work#maple-maven", tag: "Case study", logo: "/assets/clients/maple-maven.png", h: 56 },
+  { name: "Affixdot", href: "/work#affixdot", tag: "Case study", logo: "/assets/clients/affixdot.png", h: 30 },
   { name: "University of Ibadan", href: "/foundation", tag: "Partner", logo: "/assets/clients/university-of-ibadan.png", h: 40 },
 ];
 

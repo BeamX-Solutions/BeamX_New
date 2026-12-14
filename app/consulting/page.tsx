@@ -5,10 +5,12 @@ import { SITE } from "@/lib/site";
 import { Icon } from "@/components/Icon";
 import { Glyph } from "@/components/Glyph";
 import { Rebus } from "@/components/Rebus";
+import { ToolsStrip } from "@/components/ToolsStrip";
 
 export const metadata = pageMetadata(
   "Consulting",
   "BeamX consultants review your business from the ground up, recommend the next steps, then our strategy, development and marketing teams carry them out.",
+  "/consulting",
 );
 
 export default function ConsultingPage() {
@@ -131,6 +133,8 @@ export default function ConsultingPage() {
                 <li>Sales, POS, stock and cash reconciliation analysis</li>
                 <li>Financial models, budgets and scenario planning</li>
                 <li>Monthly strategy sessions with leadership</li>
+                <li>Business profitability audits: what's working, where money leaks, what to fix first</li>
+                <li>Customer analysis: which customers, products and segments make money, break even or cost you</li>
               </ul>
             </div>
           </div>
@@ -169,6 +173,30 @@ export default function ConsultingPage() {
         </div>
       </section>
 
+      <section>
+        <div className="container">
+          <div className="section-head">
+            <h2>Two ways to <Glyph name="bolt" tilt={-5} word="start" /> <span className="quiet">this month</span></h2>
+            <p>Fixed scope, fixed price, and a clear thing you walk away with.</p>
+          </div>
+          <div className="packages packages-2">
+            <article className="card package">
+              <div className="top-line"><span className="meta">Data and decision support</span></div>
+              <h3>Business Reporting</h3>
+              <p className="for">A live dashboard, a plain-English report every month, and an AI agent that answers questions about your numbers.</p>
+              <div className="price"><strong>From $597 for 3 months</strong><span>Or $995 for 6 months, with the first month free</span></div>
+              <Link className="btn btn-primary" href="/consulting/business-reporting">See Business Reporting</Link>
+            </article>
+            <article className="card package">
+              <div className="top-line"><span className="meta">Marketing and growth</span></div>
+              <h3>Marketing Plan Workshop</h3>
+              <p className="for">One guided session where we build a practical marketing plan around your customers, budget and goals.</p>
+              <div className="price"><strong>₦100,000</strong><span>One 60-minute session on Zoom, plan in hand at the end</span></div>
+              <Link className="btn btn-secondary" href="/consulting/marketing-plan-workshop">See the workshop</Link>
+            </article>
+          </div>
+        </div>
+      </section>
       <section id="engagement">
         <div className="container">
           <div className="section-head">
@@ -189,6 +217,32 @@ export default function ConsultingPage() {
         </div>
       </section>
 
+      <section className="on-card">
+        <div className="container">
+          <div className="section-head">
+            <h2>Tools we <Glyph name="code" tilt={5} word="build with" /></h2>
+            <p>We work in the platforms you already use, or set up the right ones.</p>
+          </div>
+          <ToolsStrip />
+        </div>
+      </section>
+      <section>
+        <div className="container narrow">
+          <div className="section-head">
+            <h2>Good to know</h2>
+          </div>
+          <div className="faq">
+            <details><summary>How long does it take to get started?</summary><p>Usually within a week of the first call. Audits and workshops take 2 to 4 weeks from start to finish, and a Business Reporting dashboard takes 2 to 3 weeks to build, depending on how your data is set up today.</p></details>
+            <details><summary>What do you need from us?</summary><p>Usually your sales records, customer data, expenses and any reports you already run. Accounting software, a CRM or a spreadsheet is enough to start. We tell you exactly what we need before we begin.</p></details>
+            <details><summary>What if we don't have much data yet?</summary><p>That's fine. Many clients start with very little, and we help you decide what to track from here. Even basic records usually tell us something useful.</p></details>
+            <details><summary>Is our data safe with you?</summary><p>Yes. We sign an NDA before any engagement, keep your data confidential and never share it with third parties. See our <Link href="/privacy-policy">privacy policy</Link>.</p></details>
+            <details><summary>Do we need to be technical?</summary><p>No. Everything we deliver is in plain English, and dashboards are built to be read without a data background. If something is unclear, we explain it until it isn't.</p></details>
+            <details><summary>Can we see an example first?</summary><p>Yes. On the free call we'll show you a sample deliverable that fits your business, so you know what you're getting before you commit.</p></details>
+            <details><summary>What if we want to stop?</summary><p>There are no long-term contracts. Monthly services can be cancelled with 30 days&apos; notice.</p></details>
+            <details><summary>Can you work with the systems we already have?</summary><p>Yes. We build around your existing tools wherever we can, and only suggest new ones when they clearly pay for themselves.</p></details>
+          </div>
+        </div>
+      </section>
       <Cta />
     </main>
   );

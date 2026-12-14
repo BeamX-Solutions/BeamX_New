@@ -175,8 +175,12 @@ export function Header() {
                   const key = entry.href.slice(1);
                   if (!entry.menu) {
                     return (
-                      <li key={entry.href} onMouseEnter={() => hoverOpen("")}>
-                        <Link href={entry.href} aria-current={isCurrent(entry.href) ? "page" : undefined}>{entry.label}</Link>
+                      <li key={entry.href} className={entry.mobileOnly ? "nav-mobile-only" : undefined} onMouseEnter={() => hoverOpen("")}>
+                        {entry.external ? (
+                          <a href={entry.href} target="_blank" rel="noopener">{entry.label}</a>
+                        ) : (
+                          <Link href={entry.href} aria-current={isCurrent(entry.href) ? "page" : undefined}>{entry.label}</Link>
+                        )}
                       </li>
                     );
                   }

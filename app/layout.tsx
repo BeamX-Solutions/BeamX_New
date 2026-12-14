@@ -1,18 +1,48 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Analytics } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Motion } from "@/components/Motion";
+import { NewsletterPopup } from "@/components/NewsletterPopup";
+import { Tracking } from "@/components/Tracking";
+import { absoluteUrl } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.SITE_URL),
   icons: {
-    icon: { url: "/assets/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    icon: [
+      { url: "/assets/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/assets/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
     apple: { url: "/assets/apple-touch-icon.png", sizes: "180x180" },
   },
 };
+
+// Structured data for search engines: who BeamX is and how to reach it.
+const JSON_LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "BeamX Solutions",
+    url: absoluteUrl("/"),
+    logo: absoluteUrl("/assets/logo-colour.png"),
+    description: "Business consulting that reviews how a business runs, recommends the next steps, builds them and tracks the results.",
+    email: SITE.EMAIL,
+    telephone: SITE.PHONE,
+    foundingDate: "2023",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "97 Adeola Odeku Street, 2nd Floor, Union Bank Building",
+      addressLocality: "Victoria Island, Lagos",
+      addressCountry: "NG",
+    },
+    sameAs: [SITE.LINKEDIN, SITE.INSTAGRAM, SITE.FACEBOOK, SITE.X, SITE.BLOG],
+  },
+  { "@context": "https://schema.org", "@type": "WebSite", name: "BeamX Solutions", url: absoluteUrl("/") },
+];
 
 export const viewport: Viewport = {
   themeColor: "#03203d",
@@ -38,11 +68,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
+        />
         <div className="progress" aria-hidden="true" />
         <Header />
         {children}
         <Footer />
         <Motion />
+        <Analytics />
+        <NewsletterPopup />
+        <Tracking />
       </body>
     </html>
   );

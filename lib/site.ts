@@ -7,12 +7,16 @@ export const SITE = {
   WHATSAPP: "https://wa.me/2348164711076",
   ADDRESS_LAGOS: "97 Adeola Odeku Street, 2nd Floor, Union Bank Building, Victoria Island, Lagos",
   INSTAGRAM: "https://www.instagram.com/beamxsolutions",
+  LINKEDIN: "https://www.linkedin.com/company/beamxsolutions",
+  FACEBOOK: "https://www.facebook.com/beamxsolutions",
+  X: "https://x.com/beamxsolutions",
+  HOURS: "Monday to Friday, 9am to 5pm (WAT)",
   BLOG: "https://blog.beamxsolutions.com/",
   LUNA_URL: "https://luna.beamxsolutions.com",
   STELLAR_URL: "https://stellar.beamxsolutions.com",
-  // TODO: Beacon currently lives at /products/beacon on the old site. Point this at its new home.
-  BEACON_URL: "https://beamxsolutions.com/products/beacon",
-  SITE_URL: "https://www.beamxsolutions.com",
+  BEACON_URL: "/platform/beacon",
+  // Canonical host is the apex domain (no www); www should 301 to it on Netlify.
+  SITE_URL: "https://beamxsolutions.com",
 } as const;
 
 export type NavItem = { href: string; label: string; desc: string; external?: boolean };
@@ -20,6 +24,8 @@ export type NavFeature = { kicker: string; title: string; body: string; href: st
 export type NavEntry = {
   href: string;
   label: string;
+  external?: boolean;
+  mobileOnly?: boolean;
   // Entries with a menu open a panel; the top link stays reachable as "Overview".
   menu?: { items: NavItem[]; feature: NavFeature };
 };
@@ -35,6 +41,8 @@ export const NAV: NavEntry[] = [
         { href: "/consulting#marketing", label: "Marketing and growth", desc: "Launch plans, campaigns and a fractional CMO." },
         { href: "/consulting#ai", label: "AI strategy and implementation", desc: "Put AI to work safely, with a person in charge." },
         { href: "/consulting#data", label: "Data and decision support", desc: "Know your numbers and what they mean for your next move." },
+        { href: "/consulting/business-reporting", label: "Business Reporting", desc: "A live dashboard, monthly reports and an AI agent on your numbers." },
+        { href: "/consulting/marketing-plan-workshop", label: "Marketing Plan Workshop", desc: "One guided session, one practical marketing plan." },
       ],
       feature: {
         kicker: "Start here",
@@ -51,9 +59,10 @@ export const NAV: NavEntry[] = [
     label: "GDI Platform",
     menu: {
       items: [
-        { href: SITE.BEACON_URL, label: "Beacon", desc: "Health scores and a ranked list of what to fix first.", external: true },
+        { href: SITE.BEACON_URL, label: "Beacon and Beacon Pro", desc: "Health scores and a ranked list of what to fix first." },
         { href: SITE.LUNA_URL, label: "Luna", desc: "An execution-ready marketing plan with weekly KPIs.", external: true },
         { href: SITE.STELLAR_URL, label: "Stellar", desc: "Validate a business idea before money is spent.", external: true },
+        { href: "/platform/loan-approval-model", label: "Loan Approval Model", desc: "A sample machine learning model you can try." },
       ],
       feature: {
         kicker: "200+ businesses scored",
@@ -67,4 +76,7 @@ export const NAV: NavEntry[] = [
   { href: "/work", label: "Our Work" },
   { href: "/foundation", label: "Foundation" },
   { href: "/about", label: "About" },
+  { href: SITE.BLOG, label: "Blog", external: true },
+  // The header's "Talk to us" link covers Contact on wide screens.
+  { href: "/contact", label: "Contact", mobileOnly: true },
 ];

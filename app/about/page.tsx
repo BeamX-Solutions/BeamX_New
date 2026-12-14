@@ -7,6 +7,7 @@ import { Rebus } from "@/components/Rebus";
 export const metadata = pageMetadata(
   "About",
   "BeamX Solutions is a business consulting company that builds what it recommends. Founded in Lagos in 2023, now operating in Nigeria and the United States.",
+  "/about",
 );
 
 export default function AboutPage() {

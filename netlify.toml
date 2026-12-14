@@ -1,0 +1,159 @@
+[build]
+  command = "npm run build"
+  # Static export: next build writes the whole site to out/.
+  publish = "out"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+# ---------- Security headers ----------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# ---------- Canonical host: beamxsolutions.com, no www ----------
+[[redirects]]
+  from = "https://www.beamxsolutions.com/*"
+  to = "https://beamxsolutions.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://beamxsolutions.netlify.app/*"
+  to = "https://beamxsolutions.com/:splat"
+  status = 301
+  force = true
+
+# ---------- Serverless functions ----------
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# ---------- Old site URLs ----------
+# The previous site (React + Vite) used these paths. Each one 301s to its new
+# home so links and search rankings carry over.
+[[redirects]]
+  from = "/services"
+  to = "/consulting"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/platform"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/beacon"
+  to = "/platform/beacon"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/beacon-assessment"
+  to = "/platform/beacon/assessment"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/beacon-pro-assessment"
+  to = "/platform/beacon/pro"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/loan-approval-model"
+  to = "/platform/loan-approval-model"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/perficient-logistics"
+  to = "/work#perficient"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/maple-maven-designs"
+  to = "/work#maple-maven"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/affixdot"
+  to = "/work#affixdot"
+  status = 301
+  force = true
+
+# Luna is live, so its waitlist is retired.
+[[redirects]]
+  from = "/products/luna/waitlist"
+  to = "https://luna.beamxsolutions.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/*"
+  to = "/platform"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/business-reporting"
+  to = "/consulting/business-reporting"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/managed-intelligence"
+  to = "/consulting/business-reporting"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/marketing-plan-workshop"
+  to = "/consulting/marketing-plan-workshop"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tools"
+  to = "/platform"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tools/*"
+  to = "/platform"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog"
+  to = "https://blog.beamxsolutions.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/*"
+  to = "https://blog.beamxsolutions.com/:splat"
+  status = 301
+  force = true
+
+# The old site's PDF path, kept for links already shared.
+[[redirects]]
+  from = "/BeamX_White_Paper_February_2026.pdf"
+  to = "/downloads/BeamX_White_Paper_February_2026.pdf"
+  status = 301
+  force = true
