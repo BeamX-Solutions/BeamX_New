@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// See, decide, act, prove: the three Orbit layers, then the scorecard. One line per step on the left; the panel on the right
+// See, decide, act: the three Orbit layers. One line per step on the left; the panel on the right
 // shows what that step looks like in practice. Steps advance on their own when
 // the progress bar fills, so pausing the bar (hover, focus, off screen) pauses
 // the steps too. Reduced motion has no bar, so nothing advances by itself.
@@ -10,7 +10,6 @@ const STEPS = [
   { title: "See", line: "Every system in one place, refreshed automatically." },
   { title: "Decide", line: "Models that answer one business question each." },
   { title: "Act", line: "Your team makes the big calls. Agents run the routine ones." },
-  { title: "Prove", line: "A before-and-after scorecard, measured at day 90." },
 ] as const;
 
 const DURATION = 6000;
@@ -84,32 +83,7 @@ function ActVisual() {
   );
 }
 
-function ProveVisual() {
-  const weeks = [
-    ["Time", "Hours on reporting: 22 a week → 3", "Down"],
-    ["Speed", "Report turnaround: 5 days → same day", "Down"],
-    ["Visibility", "Missed repayment spotted in hours, not weeks", "Improved"],
-    ["Cost", "Staff time saved, in naira", "Counted"],
-  ];
-  return (
-    <div className="mv mv-track">
-      <div className="mv-card">
-        <div className="mv-card-head"><strong>Before and after</strong><span className="meta">Day 90</span></div>
-        <ol className="mv-weeks">
-          {weeks.map(([w, t, s], i) => (
-            <li key={w} style={{ "--i": i } as React.CSSProperties}>
-              <span className="meta">{w}</span>
-              <span>{t}</span>
-              <span className={`mv-status${s === "Improved" ? " hot" : ""}`}>{s}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  );
-}
-
-const VISUALS = [SeeVisual, DecideVisual, ActVisual, ProveVisual];
+const VISUALS = [SeeVisual, DecideVisual, ActVisual];
 
 export function MethodSteps() {
   const [active, setActive] = useState(0);

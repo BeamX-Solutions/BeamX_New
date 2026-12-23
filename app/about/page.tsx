@@ -6,7 +6,7 @@ import { Rebus } from "@/components/Rebus";
 
 export const metadata = pageMetadata(
   "About",
-  "BeamX Solutions turns scattered data into decisions, then helps teams act on them. Founded in Lagos in 2023, now operating in Nigeria and the United States.",
+  "BeamX Solutions turns siloed data into decisions, then helps teams act on them. Founded in Lagos in 2023, now operating in Nigeria and the United States.",
   "/about",
 );
 
@@ -65,7 +65,7 @@ export default function AboutPage() {
           <div className="rows">
             <div className="row"><h4>Every move counts</h4><p>Small, well-made decisions compound into growth.</p></div>
             <div className="row"><h4>Advice is not enough</h4><p>We build and run what we recommend.</p></div>
-            <div className="row"><h4>Proof over promise</h4><p>Every model is tested before it informs a decision, and every client gets a before-and-after scorecard.</p></div>
+            <div className="row"><h4>Proof over promise</h4><p>Every model is tested before it informs a decision.</p></div>
             <div className="row"><h4>People first</h4><p>Data serves customers, members, staff and communities.</p></div>
             <div className="row"><h4>Share what we know</h4><p>Through the BeamX Foundation, we teach for free.</p></div>
           </div>
@@ -77,7 +77,7 @@ export default function AboutPage() {
           <img src="/assets/obinna-headshot.jpg" alt="Obinna Nweke, Founder and CEO of BeamX Solutions" width="346" height="460" loading="lazy" />
           <div>
             <h2>Obinna Nweke, Founder and CEO</h2>
-            <p className="muted">Obinna has spent about 8 years helping businesses acquire customers and grow, working where marketing, analytics and finance meet. He was a Decision Scientist at The Marketing Store Worldwide, supporting campaigns for McDonald's, T-Mobile and Samsung. Earlier, he was CMO of Buildzone Housing Solutions, where he built and launched the brand across multiple states, and worked in marketing technology at Netcore Cloud, training banks and businesses across Africa on marketing automation. He began his career in digital marketing at WSI Axon, where he led several marketing campaigns.</p>
+            <p className="muted">Obinna brings about ten years of experience across marketing, analytics, and finance, working with global consumer brands and with banks and businesses across Africa. He has spent his career helping businesses acquire customers and grow, working where marketing, analytics and finance meet. He was a Decision Scientist at The Marketing Store Worldwide, supporting campaigns for McDonald's, T-Mobile and Samsung. Earlier, he was CMO of Buildzone Housing Solutions, where he built and launched the brand across multiple states, and worked in marketing technology at Netcore Cloud, training banks and businesses across Africa on marketing automation. He began his career in digital marketing at WSI Axon, where he led several marketing campaigns.</p>
             <ul className="creds">
               <li>MS Applied Statistics and Decision Analytics, Western Illinois University</li>
               <li>MBA in Artificial Intelligence, Nexford University</li>

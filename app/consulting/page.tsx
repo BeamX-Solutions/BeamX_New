@@ -217,7 +217,7 @@ export default function ConsultingPage() {
             <table>
               <thead><tr><th scope="col">Model</th><th scope="col">Best for</th><th scope="col">What you get</th></tr></thead>
               <tbody>
-                <tr><td><strong>Orbit package</strong></td><td>Turning scattered data into decisions</td><td>Launch, Core or Command: a setup fee, then monthly. <Link className="link" href="/orbit#packages">See packages</Link></td></tr>
+                <tr><td><strong>Orbit package</strong></td><td>Turning siloed data into decisions</td><td>Launch, Core or Command: a setup fee, then monthly. <Link className="link" href="/orbit#packages">See packages</Link></td></tr>
                 <tr><td><strong>Project</strong></td><td>A defined build or launch</td><td>Fixed scope, fixed fee, clear deliverables</td></tr>
                 <tr><td><strong>Retained partnership</strong></td><td>Ongoing growth</td><td>A dedicated BeamX team that builds, tracks and improves, with monthly strategy sessions</td></tr>
                 <tr><td><strong>Fractional leadership</strong></td><td>No in-house CMO or analytics lead</td><td>Senior marketing or data leadership, part time</td></tr>

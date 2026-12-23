@@ -64,9 +64,9 @@ export default function OrbitPage() {
             <p className="hero-note">Foundation, dashboards and alerts live in about 30 days</p>
           </div>
           <Rebus
-            label="Your scattered data, plus our models, equals decisions your team acts on"
+            label="Your siloed data, plus our models, equals decisions your team acts on"
             pieces={[
-              { note: "scattered data", art: <Icon name="layers" /> },
+              { note: "siloed data", art: <Icon name="layers" /> },
               { note: "tested models", tone: "navy", art: <Icon name="chart" /> },
               {
                 note: "decisions, acted on",
@@ -86,7 +86,7 @@ export default function OrbitPage() {
       <section className="section-tight">
         <div className="container">
           <div className="section-head">
-            <h2><span className="quiet">Most growing businesses run on</span> scattered data <span className="quiet">and</span> manual <Glyph name="book" tilt={5} word="reports" /></h2>
+            <h2><span className="quiet">Most growing businesses run on</span> siloed data <span className="quiet">and</span> manual <Glyph name="book" tilt={5} word="reports" /></h2>
           </div>
           <div className="steps steps-3">
             <div className="step"><span className="rank top">01</span><h4>No single source of truth</h4><p>Key data sits in core systems, CRMs, Excel files and inboxes. Every report starts with a hunt.</p></div>
@@ -104,7 +104,7 @@ export default function OrbitPage() {
             <div className="pipeline">
               <div className="pipe"><span className="meta">Layer 1 · See</span><h4>Data infrastructure</h4><p>Every system in one governed cloud warehouse, refreshed automatically, with dashboards your team reads every day.</p></div>
               <div className="pipe-arrow"><Icon name="arrow" /></div>
-              <div className="pipe"><span className="meta">Layer 2 · Decide</span><h4>Data and decision science</h4><p>Customer, marketing, predictive and profitability analytics, with designed experiments to prove what works.</p></div>
+              <div className="pipe"><span className="meta">Layer 2 · Decide</span><h4>Data and decision science</h4><p>Customer, marketing, predictive and profitability analytics, with designed experiments to show what works.</p></div>
               <div className="pipe-arrow"><Icon name="arrow" /></div>
               <div className="pipe"><span className="meta">Layer 3 · Act</span><h4>Partnership and AI agents</h4><p>Strategy reviews and planning with leadership, plus AI agents that carry out routine actions.</p></div>
             </div>
@@ -264,20 +264,6 @@ export default function OrbitPage() {
         </div>
       </section>
 
-      <section className="on-card">
-        <div className="container">
-          <div className="section-head">
-            <h2>Every client gets a before-and-after <Glyph name="trophy" tilt={5} word="scorecard" /></h2>
-            <p>Baselined in week 0, measured at day 90, and reviewed with your leadership team.</p>
-          </div>
-          <div className="reasons">
-            <div className="reason"><span className="meta">Time</span><h4>Hours on reporting</h4><p>Staff hours per week spent building and refreshing reports.</p></div>
-            <div className="reason"><span className="meta">Speed</span><h4>Report turnaround</h4><p>Time from data landing to a decision-ready report.</p></div>
-            <div className="reason"><span className="meta">Visibility</span><h4>Time to detect</h4><p>How fast your team learns about a critical issue.</p></div>
-            <div className="reason"><span className="meta">Cost</span><h4>Cost avoided</h4><p>Staff time and tools saved, converted to naira or dollars.</p></div>
-          </div>
-        </div>
-      </section>
 
       <section>
         <div className="container">

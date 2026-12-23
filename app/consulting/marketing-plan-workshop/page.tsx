@@ -101,7 +101,7 @@ export default function WorkshopPage() {
           <div>
             <span className="kicker">Your strategist</span>
             <blockquote>A strategist who has done this at the highest level, focused on your business</blockquote>
-            <p className="who"><strong>Obinna Nweke</strong>, Founder and CEO. Formerly Decision Scientist at The Marketing Store Worldwide, supporting campaigns for McDonald&apos;s, T-Mobile and Samsung, and CMO of Buildzone Housing Solutions.</p>
+            <p className="who"><strong>Obinna Nweke</strong>, Founder and CEO. He brings about ten years of experience across marketing, analytics, and finance, working with global consumer brands and with banks and businesses across Africa. Formerly Decision Scientist at The Marketing Store Worldwide, supporting campaigns for McDonald&apos;s, T-Mobile and Samsung, and CMO of Buildzone Housing Solutions.</p>
           </div>
         </div>
       </section>

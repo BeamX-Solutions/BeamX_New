@@ -33,9 +33,9 @@ export default function BusinessReportingPage() {
             <p className="hero-note">Dashboard live in 2 to 3 weeks</p>
           </div>
           <Rebus
-            label="Your scattered data, plus our analysts, equals one dashboard and a monthly report"
+            label="Your siloed data, plus our analysts, equals one dashboard and a monthly report"
             pieces={[
-              { note: "scattered data", art: <Icon name="layers" /> },
+              { note: "siloed data", art: <Icon name="layers" /> },
               { note: "our analysts", tone: "navy", art: <Icon name="eye" /> },
               {
                 note: "one view, every month",
@@ -152,7 +152,7 @@ export default function BusinessReportingPage() {
             <h2>Good to know</h2>
           </div>
           <div className="faq">
-            <details><summary>What if our data is messy?</summary><p>That&apos;s normal. Cleaning it up is part of the service: we turn scattered spreadsheets and exports into numbers you can trust.</p></details>
+            <details><summary>What if our data is messy?</summary><p>That&apos;s normal. Cleaning it up is part of the service: we turn siloed spreadsheets and exports into numbers you can trust.</p></details>
             <details><summary>What do you need from us?</summary><p>Access to where your numbers live today: sales records, your accounting or POS system, a CRM, or spreadsheets. We tell you exactly what we need on the first call.</p></details>
             <details><summary>How long until the dashboard is live?</summary><p>Usually 2 to 3 weeks, depending on how your data is set up today.</p></details>
             <details><summary>Will this work for our industry?</summary><p>Yes. Everything is built around your business, and we have done this for logistics, hospitality, creative studios and platform businesses. <Link href="/work">See our work</Link>.</p></details>

@@ -560,7 +560,7 @@ section { padding: 96px 0; }
    Hovering a logo swaps it for a light pill naming what's behind the link. */
 .trusted { margin-top: 96px; }
 .trusted-caption { text-align: center; font-size: 15px; color: var(--text-3); margin: 0 0 36px; }
-.trusted-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; gap: 24px; }
+.trusted-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 48px; }
 .trusted-item { transition: scale 160ms var(--ease-out); position: relative; display: grid; place-items: center; min-height: 72px; text-decoration: none; color: inherit; border-radius: var(--r-control); }
 .trusted-mark { display: inline-flex; align-items: center; gap: 10px; opacity: 0.72; transition: opacity 180ms ease, filter 180ms ease, transform 180ms var(--ease-out); }
 .trusted-mark img { width: auto; max-width: 100%; }
@@ -578,7 +578,7 @@ section { padding: 96px 0; }
   .trusted-item:hover .trusted-pill { opacity: 1; transform: translate(-50%, -50%); }
 }
 @media (max-width: 860px) {
-  .trusted-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .trusted-row { gap: 16px 32px; }
   .trusted-mark img { transform: scale(0.85); }
 }
 @media (prefers-reduced-motion: reduce) {
