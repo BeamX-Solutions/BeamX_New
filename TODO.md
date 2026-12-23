@@ -8,7 +8,7 @@ Port what each feature does, not how the old site looked.
 
 - **Design:** build new pages from the existing pieces. Heroes use `page-hero` + `hero-split` + `Rebus`. Headings use `section-head` with `Glyph` words and `quiet` spans. Content uses `card`, `split`, `rows`, `steps`, `cases`, `packages`, `checklist`, `chips` and `table-wrap`. FAQs use `faq` + `<details>`. Pages end with the `Cta` band. Don't bring back Tailwind, framer-motion, lucide or the old gradients and cards.
 - **Motion:** add new blocks to the reveal list in `components/Motion.tsx` and `globals.css`, or mark them with `data-reveal`. Respect `prefers-reduced-motion`.
-- **Copy:** match the new voice, which is plain, short and about consulting. Drop the old "data analytics & AI consultancy" wording.
+- **Copy:** match the new voice, which is plain and short. Since December 2026 the lead offer is **BeamX Orbit** (data → decisions → action: See / Decide / Act), taken from the Orbit pitch deck; consulting practices, GDI and the Foundation support it. Write about decisions and outcomes, not "data analytics & AI consultancy".
 - **Config:** put URLs, keys and contact details in `SITE` in `lib/site.ts`. Every page gets `pageMetadata()`.
 - **Architecture:** the site is a static export (`output: "export"`), so Next.js API routes and server actions won't work. Anything with a backend needs Netlify Functions (reuse the old ones in `beam_x_solutions/netlify/functions`), the existing Render backends, or a third-party service. The site is on Netlify (task 0.1).
 - **Dependencies:** keep them light. Add a package only when the feature can't reasonably be built without it.

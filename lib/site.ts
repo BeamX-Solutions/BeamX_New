@@ -32,6 +32,25 @@ export type NavEntry = {
 
 export const NAV: NavEntry[] = [
   {
+    href: "/orbit",
+    label: "Orbit",
+    menu: {
+      items: [
+        { href: "/orbit#practices", label: "Data science suite", desc: "Customer, marketing, predictive and profitability analytics." },
+        { href: "/orbit#packages", label: "Packages", desc: "Launch, Core and Command. Start where you are." },
+        { href: "/work#projects", label: "Selected projects", desc: "Lifetime value, forecasting, attrition and maintenance models." },
+        { href: "/consulting/business-reporting", label: "Business Reporting", desc: "A lighter start: one dashboard, a monthly report and an AI agent." },
+      ],
+      feature: {
+        kicker: "BeamX Orbit",
+        title: "From data to decisions",
+        body: "Your systems connected, your questions answered, and a team to act on them. Live in about 30 days.",
+        href: "/orbit",
+        cta: "See how Orbit works",
+      },
+    },
+  },
+  {
     href: "/consulting",
     label: "Consulting",
     menu: {
@@ -40,8 +59,7 @@ export const NAV: NavEntry[] = [
         { href: "/consulting#technology", label: "Technology and platforms", desc: "Booking sites, member portals, billing systems." },
         { href: "/consulting#marketing", label: "Marketing and growth", desc: "Launch plans, campaigns and a fractional CMO." },
         { href: "/consulting#ai", label: "AI strategy and implementation", desc: "Put AI to work safely, with a person in charge." },
-        { href: "/consulting#data", label: "Data and decision support", desc: "Know your numbers and what they mean for your next move." },
-        { href: "/consulting/business-reporting", label: "Business Reporting", desc: "A live dashboard, monthly reports and an AI agent on your numbers." },
+        { href: "/consulting#data", label: "Data and decision science", desc: "Delivered as BeamX Orbit: data, models and action." },
         { href: "/consulting/marketing-plan-workshop", label: "Marketing Plan Workshop", desc: "One guided session, one practical marketing plan." },
       ],
       feature: {

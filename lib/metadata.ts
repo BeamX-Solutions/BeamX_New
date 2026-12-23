@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/site";
 
-const HOME_TITLE = "BeamX Solutions | Business consulting that builds what it recommends";
+const HOME_TITLE = "BeamX Solutions | From data to decisions";
 const SHARE_IMAGE = { url: "/assets/og-image.png", width: 1200, height: 630, alt: "BeamX Solutions" };
 
 /**

@@ -29,7 +29,7 @@ const JSON_LD = [
     name: "BeamX Solutions",
     url: absoluteUrl("/"),
     logo: absoluteUrl("/assets/logo-colour.png"),
-    description: "Business consulting that reviews how a business runs, recommends the next steps, builds them and tracks the results.",
+    description: "BeamX turns scattered data into decisions: data infrastructure, decision science, and a team and AI agents to act on the results.",
     email: SITE.EMAIL,
     telephone: SITE.PHONE,
     foundingDate: "2023",

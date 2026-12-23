@@ -206,7 +206,7 @@ export function Header() {
             </nav>
             <div className="nav-cta">
               <Link className="nav-talk" href="/contact" onMouseEnter={() => hoverOpen("")}>
-                <img src="/assets/obinna-headshot.jpeg" alt="" width={28} height={28} />
+                <img src="/assets/obinna-headshot.jpg" alt="" width={28} height={28} />
                 Talk to us
               </Link>
               <a className="btn btn-primary btn-sm" href={SITE.CALENDLY} target="_blank" rel="noopener">Book a free call</a>

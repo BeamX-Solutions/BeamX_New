@@ -9,7 +9,7 @@ import { ToolsStrip } from "@/components/ToolsStrip";
 
 export const metadata = pageMetadata(
   "Consulting",
-  "BeamX consultants review your business from the ground up, recommend the next steps, then our strategy, development and marketing teams carry them out.",
+  "BeamX consultants start from your data: what it says about how you operate, where money comes in and where it leaks. Then our strategy, data, development and marketing teams act on it with you.",
   "/consulting",
 );
 
@@ -20,7 +20,7 @@ export default function ConsultingPage() {
         <div className="container hero-split">
           <div className="hero-text">
             <h1>We <Glyph name="eye" tilt={-5} word="review" /> your business, <span className="quiet">then</span> <Glyph name="code" tilt={5} word="build" /> <span className="quiet">what it needs</span></h1>
-            <p className="lede">Our consultants start from the ground up: how you operate, how money comes in and where it goes. You get a ranked plan, and our teams carry it out with you.</p>
+            <p className="lede">Our consultants start from your data: how you operate, how money comes in and where it leaks. You get a ranked plan built on your own numbers, and our teams carry it out with you.</p>
             <div className="actions">
               <a className="btn btn-primary" href={SITE.CALENDLY} target="_blank" rel="noopener">Book a free call</a>
               <a className="btn btn-secondary" href="#engagement">How engagements work</a>
@@ -44,7 +44,7 @@ export default function ConsultingPage() {
             <a className="chip" href="#technology">Technology and platforms</a>
             <a className="chip" href="#marketing">Marketing and growth</a>
             <a className="chip" href="#ai">AI strategy and implementation</a>
-            <a className="chip" href="#data">Data and decision support</a>
+            <a className="chip" href="#data">Data and decision science</a>
           </nav>
         </div>
       </section>
@@ -123,18 +123,19 @@ export default function ConsultingPage() {
             <div className="service" id="data">
               <div>
                 <span className="mark-tile"><Glyph name="chart" tilt={-5} /></span>
-                <h3>Data and decision support</h3>
-                <p className="desc">Know where your money comes from, where it goes and what to do about it.</p>
+                <h3>Data and decision science</h3>
+                <p className="desc">Delivered as BeamX Orbit: your data in one place, models that answer real business questions, and a team to act on them.</p>
+                <p className="mt-16 mb-0"><Link className="link" href="/orbit">See BeamX Orbit <Icon name="arrow" /></Link></p>
               </div>
               <ul className="checklist">
-                <li>Data audits, database setup and source integration</li>
-                <li>KPI frameworks and target setting</li>
-                <li>Dashboards and automated daily, weekly and monthly reports</li>
-                <li>Sales, POS, stock and cash reconciliation analysis</li>
-                <li>Financial models, budgets and scenario planning</li>
-                <li>Monthly strategy sessions with leadership</li>
-                <li>Business profitability audits: what's working, where money leaks, what to fix first</li>
-                <li>Customer analysis: which customers, products and segments make money, break even or cost you</li>
+                <li>Data audits, pipelines and one cloud warehouse</li>
+                <li>Live dashboards and automated reports</li>
+                <li>Customer analytics: segments, lifetime value, churn</li>
+                <li>Marketing analytics: attribution, mix modelling, CAC</li>
+                <li>Predictive analytics: revenue and demand forecasts</li>
+                <li>Profitability analytics: margins, pricing, revenue leakage</li>
+                <li>AI agents that act on model outputs, within your limits</li>
+                <li>Monthly strategy reviews with leadership</li>
               </ul>
             </div>
           </div>
@@ -148,11 +149,13 @@ export default function ConsultingPage() {
             <p className="lede mb-0">We know the numbers, channels and day-to-day realities of these sectors.</p>
           </div>
           <div className="chips">
-            <span className="chip">Hospitality and restaurants</span>
-            <span className="chip">Transport and logistics</span>
-            <span className="chip">Professional associations</span>
-            <span className="chip">Interior design and creative studios</span>
+            <span className="chip">Banks and microfinance banks</span>
+            <span className="chip">Fintechs and lenders</span>
             <span className="chip">Retail and e-commerce</span>
+            <span className="chip">Transport and logistics</span>
+            <span className="chip">Professional bodies</span>
+            <span className="chip">Hospitality and restaurants</span>
+            <span className="chip">Interior design and creative studios</span>
             <span className="chip">Startups and SMEs</span>
           </div>
         </div>
@@ -176,16 +179,23 @@ export default function ConsultingPage() {
       <section>
         <div className="container">
           <div className="section-head">
-            <h2>Two ways to <Glyph name="bolt" tilt={-5} word="start" /> <span className="quiet">this month</span></h2>
+            <h2>Three ways to <Glyph name="bolt" tilt={-5} word="start" /> <span className="quiet">this month</span></h2>
             <p>Fixed scope, fixed price, and a clear thing you walk away with.</p>
           </div>
-          <div className="packages packages-2">
+          <div className="packages">
+            <article className="card package featured">
+              <div className="top-line"><span className="meta">Data and decision science</span></div>
+              <h3>BeamX Orbit</h3>
+              <p className="for">Your data connected, live dashboards and alerts, and a team that helps you act on them. Three packages to grow through.</p>
+              <div className="price"><strong>From ₦3.5M setup</strong><span>Then from ₦500k a month, live in about 30 days</span></div>
+              <Link className="btn btn-primary" href="/orbit">See BeamX Orbit</Link>
+            </article>
             <article className="card package">
-              <div className="top-line"><span className="meta">Data and decision support</span></div>
+              <div className="top-line"><span className="meta">Data and decision science</span></div>
               <h3>Business Reporting</h3>
               <p className="for">A live dashboard, a plain-English report every month, and an AI agent that answers questions about your numbers.</p>
               <div className="price"><strong>From $597 for 3 months</strong><span>Or $995 for 6 months, with the first month free</span></div>
-              <Link className="btn btn-primary" href="/consulting/business-reporting">See Business Reporting</Link>
+              <Link className="btn btn-secondary" href="/consulting/business-reporting">See Business Reporting</Link>
             </article>
             <article className="card package">
               <div className="top-line"><span className="meta">Marketing and growth</span></div>
@@ -207,6 +217,7 @@ export default function ConsultingPage() {
             <table>
               <thead><tr><th scope="col">Model</th><th scope="col">Best for</th><th scope="col">What you get</th></tr></thead>
               <tbody>
+                <tr><td><strong>Orbit package</strong></td><td>Turning scattered data into decisions</td><td>Launch, Core or Command: a setup fee, then monthly. <Link className="link" href="/orbit#packages">See packages</Link></td></tr>
                 <tr><td><strong>Project</strong></td><td>A defined build or launch</td><td>Fixed scope, fixed fee, clear deliverables</td></tr>
                 <tr><td><strong>Retained partnership</strong></td><td>Ongoing growth</td><td>A dedicated BeamX team that builds, tracks and improves, with monthly strategy sessions</td></tr>
                 <tr><td><strong>Fractional leadership</strong></td><td>No in-house CMO or analytics lead</td><td>Senior marketing or data leadership, part time</td></tr>

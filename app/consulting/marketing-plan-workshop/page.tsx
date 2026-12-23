@@ -97,7 +97,7 @@ export default function WorkshopPage() {
 
       <section className="on-card">
         <div className="container founder">
-          <img src="/assets/obinna-headshot.jpeg" alt="Obinna Nweke, Founder and CEO of BeamX Solutions" width="345" height="230" loading="lazy" />
+          <img src="/assets/obinna-headshot.jpg" alt="Obinna Nweke, Founder and CEO of BeamX Solutions" width="346" height="460" loading="lazy" />
           <div>
             <span className="kicker">Your strategist</span>
             <blockquote>A strategist who has done this at the highest level, focused on your business</blockquote>

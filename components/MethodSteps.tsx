@@ -2,21 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Review, recommend, build, track. One line per step on the left; the panel on the right
+// See, decide, act, prove: the three Orbit layers, then the scorecard. One line per step on the left; the panel on the right
 // shows what that step looks like in practice. Steps advance on their own when
 // the progress bar fills, so pausing the bar (hover, focus, off screen) pauses
 // the steps too. Reduced motion has no bar, so nothing advances by itself.
 const STEPS = [
-  { title: "Review", line: "How you operate, what comes in and what goes out." },
-  { title: "Recommend", line: "A short list of next steps, ranked by impact." },
-  { title: "Build", line: "Each step goes to the right team, like development or marketing." },
-  { title: "Track", line: "We measure the results, report back and improve." },
+  { title: "See", line: "Every system in one place, refreshed automatically." },
+  { title: "Decide", line: "Models that answer one business question each." },
+  { title: "Act", line: "Your team makes the big calls. Agents run the routine ones." },
+  { title: "Prove", line: "A before-and-after scorecard, measured at day 90." },
 ] as const;
 
 const DURATION = 6000;
 
-function ReviewVisual() {
-  const sources = ["Operations", "Income", "Costs", "Marketing", "Team"];
+function SeeVisual() {
+  const sources = ["Core banking", "CRM", "Excel", "POS", "Campaigns"];
   return (
     <div className="mv mv-see">
       <ul className="mv-sources">
@@ -24,11 +24,11 @@ function ReviewVisual() {
       </ul>
       <div className="mv-merge" aria-hidden="true" />
       <div className="mv-card">
-        <div className="mv-card-head"><strong>Where things stand</strong><span className="meta">This week</span></div>
+        <div className="mv-card-head"><strong>One live view</strong><span className="meta">Updated 06:00</span></div>
         <dl className="mv-nums">
           <div><dt>Sales</dt><dd>₦4.2m</dd></div>
           <div><dt>Leads</dt><dd>186</dd></div>
-          <div><dt>Followed up</dt><dd className="low">41%</dd></div>
+          <div><dt>Repaid on time</dt><dd className="low">87%</dd></div>
           <div><dt>Stock gap</dt><dd className="low">₦310k</dd></div>
         </dl>
       </div>
@@ -36,16 +36,16 @@ function ReviewVisual() {
   );
 }
 
-function RecommendVisual() {
+function DecideVisual() {
   const rows = [
-    ["Reply to every lead within the hour", "High impact"],
-    ["Reconcile stock and cash every Friday", "High impact"],
-    ["Launch a referral offer", "Medium"],
+    ["142 customers likely to churn this quarter", "Churn model"],
+    ["38 loans at risk of missed repayment", "Risk score"],
+    ["Lagos branch margin down 4 points", "Profitability"],
   ];
   return (
     <div className="mv mv-decide">
       <div className="mv-card">
-        <div className="mv-card-head"><strong>What to do next</strong><span className="meta">3 of 9</span></div>
+        <div className="mv-card-head"><strong>What the models flag</strong><span className="meta">3 of 9</span></div>
         <ol className="mv-rank">
           {rows.map(([t, imp], i) => (
             <li key={t} style={{ "--i": i } as React.CSSProperties}>
@@ -60,19 +60,19 @@ function RecommendVisual() {
   );
 }
 
-function BuildVisual() {
+function ActVisual() {
   const jobs = [
-    ["Development", "Lead form and WhatsApp replies", "Live"],
-    ["Strategy", "Friday stock and cash check", "In use"],
-    ["Marketing", "Referral campaign", "Building"],
+    ["Agent", "Retention offer to 142 at-risk customers", "Sent"],
+    ["Agent", "SMS reminders on 38 loans", "Running"],
+    ["Leadership", "Branch pricing review", "Booked"],
   ];
   return (
     <div className="mv mv-build">
       <div className="mv-card">
-        <div className="mv-card-head"><strong>Who's building what</strong><span className="meta">3 teams</span></div>
+        <div className="mv-card-head"><strong>Who's acting on what</strong><span className="meta">People and agents</span></div>
         <ol className="mv-weeks mv-teams">
           {jobs.map(([team, job, status], i) => (
-            <li key={team} style={{ "--i": i } as React.CSSProperties}>
+            <li key={job} style={{ "--i": i } as React.CSSProperties}>
               <span className="meta">{team}</span>
               <span>{job}</span>
               <span className="mv-status">{status}</span>
@@ -84,17 +84,17 @@ function BuildVisual() {
   );
 }
 
-function TrackVisual() {
+function ProveVisual() {
   const weeks = [
-    ["Wk 1", "41% of leads followed up", "Start"],
-    ["Wk 4", "63% of leads followed up", "Up"],
-    ["Wk 5", "Weekend replies were slow, so we fixed them", "Improved"],
-    ["Wk 8", "78% of leads followed up", "Up"],
+    ["Time", "Hours on reporting: 22 a week → 3", "Down"],
+    ["Speed", "Report turnaround: 5 days → same day", "Down"],
+    ["Visibility", "Missed repayment spotted in hours, not weeks", "Improved"],
+    ["Cost", "Staff time saved, in naira", "Counted"],
   ];
   return (
     <div className="mv mv-track">
       <div className="mv-card">
-        <div className="mv-card-head"><strong>Reply to every lead within the hour</strong><span className="meta">Week 8</span></div>
+        <div className="mv-card-head"><strong>Before and after</strong><span className="meta">Day 90</span></div>
         <ol className="mv-weeks">
           {weeks.map(([w, t, s], i) => (
             <li key={w} style={{ "--i": i } as React.CSSProperties}>
@@ -109,7 +109,7 @@ function TrackVisual() {
   );
 }
 
-const VISUALS = [ReviewVisual, RecommendVisual, BuildVisual, TrackVisual];
+const VISUALS = [SeeVisual, DecideVisual, ActVisual, ProveVisual];
 
 export function MethodSteps() {
   const [active, setActive] = useState(0);

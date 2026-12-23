@@ -23,7 +23,7 @@ export default function BusinessReportingPage() {
       <section className="page-hero">
         <div className="container hero-split">
           <div className="hero-text">
-            <span className="kicker"><Link href="/consulting#data">Consulting</Link> · Data and decision support</span>
+            <span className="kicker"><Link href="/consulting#data">Consulting</Link> · Data and decision science</span>
             <h1>Your numbers, <Glyph name="chart" tilt={-6} word="every month," /> <span className="quiet">in plain English</span></h1>
             <p className="lede">We pull your data into one live dashboard, write you a report every month on what&apos;s working and what isn&apos;t, and give you an AI agent that answers questions about your business on demand.</p>
             <div className="actions">
@@ -156,6 +156,7 @@ export default function BusinessReportingPage() {
             <details><summary>What do you need from us?</summary><p>Access to where your numbers live today: sales records, your accounting or POS system, a CRM, or spreadsheets. We tell you exactly what we need on the first call.</p></details>
             <details><summary>How long until the dashboard is live?</summary><p>Usually 2 to 3 weeks, depending on how your data is set up today.</p></details>
             <details><summary>Will this work for our industry?</summary><p>Yes. Everything is built around your business, and we have done this for logistics, hospitality, creative studios and platform businesses. <Link href="/work">See our work</Link>.</p></details>
+            <details><summary>How is this different from BeamX Orbit?</summary><p>Business Reporting is the lighter start: one dashboard, a monthly report and an AI agent. <Link href="/orbit">BeamX Orbit</Link> goes further, with more data sources in one warehouse, predictive and customer models, alerts, AI agents that act on the results, and regular strategy reviews.</p></details>
             <details><summary>What happens when the plan ends?</summary><p>Plans are paid up front for 3 or 6 months, with no long-term contract. Renew if it&apos;s paying for itself, or stop.</p></details>
           </div>
         </div>

@@ -9,7 +9,7 @@ import { Testimonials } from "@/components/Testimonials";
 
 export const metadata = pageMetadata(
   "Our Work",
-  "Selected BeamX work: campaigns and a bookings channel for Perficient, digital infrastructure for the Nigerian Bar Association Anaocha Branch, structure and growth systems for Maple Maven Designs, and an insights platform for Affixdot.",
+  "Selected BeamX work: lifetime value, forecasting, attrition and maintenance models, campaigns and a bookings channel for Perficient, digital infrastructure for the Nigerian Bar Association Anaocha Branch, structure and growth systems for Maple Maven Designs, and an insights platform for Affixdot.",
   "/work",
 );
 
@@ -20,7 +20,7 @@ export default function WorkPage() {
         <div className="container hero-split">
           <div className="hero-text">
             <h1><Glyph name="megaphone" tilt={-5} word="Campaigns," /> <Glyph name="layers" tilt={5} word="platforms" /> and <Glyph name="building" tilt={-4} word="structure" /> <span className="quiet">we built and ran</span></h1>
-            <p className="lede">Planned and built by one company, for businesses and professional bodies in Nigeria.</p>
+            <p className="lede">Planned and built by one company, for businesses and professional bodies in Nigeria. Further down: the models behind our decision science work.</p>
           </div>
           <Rebus
             label="Work for Perficient, Maple Maven Designs and the Nigerian Bar Association, Anaocha Branch"
@@ -129,7 +129,62 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="on-card">
+      <section className="on-card" id="projects">
+        <div className="container">
+          <div className="section-head">
+            <h2>The methods, <Glyph name="chart" tilt={5} word="applied" /></h2>
+            <p>Selected data science projects. Client names are left out. These are the models behind <Link href="/orbit#practices">BeamX Orbit</Link>.</p>
+          </div>
+          <div className="cases">
+            <article className="case" id="customer-value">
+              <div>
+                <p className="client">Customer value</p>
+                <p className="sector">Customer analytics</p>
+                <span className="meta">RFM segmentation · Segment transitions · Lifetime value</span>
+              </div>
+              <div>
+                <h3>Which customers are worth investing in?</h3>
+                <p className="mb-0">Segmented 18,417 customers by recency, frequency and spend, projected how they move between segments 10 years ahead, and calculated discounted lifetime value. Each customer was then scored by purchase probability × expected spend.</p>
+              </div>
+            </article>
+            <article className="case" id="revenue-forecasting">
+              <div>
+                <p className="client">Revenue forecasting</p>
+                <p className="sector">Predictive analytics</p>
+                <span className="meta">ARIMA · ARIMAX · Macroeconomic drivers</span>
+              </div>
+              <div>
+                <h3>How will regional sales move with the economy?</h3>
+                <p className="mb-0">Built ARIMA and ARIMAX models of monthly regional sales with GDP and inflation as drivers, checked with autocorrelation diagnostics and residual tests.</p>
+              </div>
+            </article>
+            <article className="case" id="attrition">
+              <div>
+                <p className="client">Attrition</p>
+                <p className="sector">Predictive analytics</p>
+                <span className="meta">Logistic regression · Priority ranking</span>
+              </div>
+              <div>
+                <h3>Who is likely to leave, and who matters most?</h3>
+                <p className="mb-0">Modelled the drivers of employee attrition with logistic regression, then ranked people by probability of leaving × performance to set retention priorities.</p>
+              </div>
+            </article>
+            <article className="case" id="predictive-maintenance">
+              <div>
+                <p className="client">Predictive maintenance</p>
+                <p className="sector">Operational performance</p>
+                <span className="meta">Survival models · Maintenance priorities</span>
+              </div>
+              <div>
+                <h3>Which equipment will fail next?</h3>
+                <p className="mb-0">Used survival models to estimate each machine&apos;s remaining lifetime and produced a prioritised list for maintenance before failure.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
         <div className="container">
           <div className="section-head">
             <h2>In their <Glyph name="mic" tilt={-5} word="words" /></h2>

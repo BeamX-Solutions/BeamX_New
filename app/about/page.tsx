@@ -6,7 +6,7 @@ import { Rebus } from "@/components/Rebus";
 
 export const metadata = pageMetadata(
   "About",
-  "BeamX Solutions is a business consulting company that builds what it recommends. Founded in Lagos in 2023, now operating in Nigeria and the United States.",
+  "BeamX Solutions turns scattered data into decisions, then helps teams act on them. Founded in Lagos in 2023, now operating in Nigeria and the United States.",
   "/about",
 );
 
@@ -17,7 +17,7 @@ export default function AboutPage() {
         <div className="container hero-split">
           <div className="hero-text">
             <h1>We started as <Glyph name="chart" tilt={-6} word="analysts" /> <span className="quiet">and stayed to do the</span> <Glyph name="code" tilt={5} word="work" /></h1>
-            <p className="lede">BeamX began as a data analytics consultancy in Lagos. Clients kept asking the same question after every report: "So what do we do now?" So we started building the platforms, running the campaigns and sitting in the room when decisions were made. Today we're a business consulting company, and the GDI platform puts the same way of working into software.</p>
+            <p className="lede">BeamX began as a data analytics consultancy in Lagos. Clients kept asking the same question after every report: "So what do we do now?" So we started building the platforms, running the campaigns and sitting in the room when decisions were made. Today BeamX Orbit takes a business from data to decisions to action, and the GDI platform puts the same way of working into software.</p>
           </div>
           <Rebus
             label="A report, plus the question what now, equals BeamX"
@@ -65,7 +65,7 @@ export default function AboutPage() {
           <div className="rows">
             <div className="row"><h4>Every move counts</h4><p>Small, well-made decisions compound into growth.</p></div>
             <div className="row"><h4>Advice is not enough</h4><p>We build and run what we recommend.</p></div>
-            <div className="row"><h4>Proof over promise</h4><p>We measure our work and report on it, every week.</p></div>
+            <div className="row"><h4>Proof over promise</h4><p>Every model is tested before it informs a decision, and every client gets a before-and-after scorecard.</p></div>
             <div className="row"><h4>People first</h4><p>Data serves customers, members, staff and communities.</p></div>
             <div className="row"><h4>Share what we know</h4><p>Through the BeamX Foundation, we teach for free.</p></div>
           </div>
@@ -74,7 +74,7 @@ export default function AboutPage() {
 
       <section className="on-card">
         <div className="container founder">
-          <img src="/assets/obinna-headshot.jpeg" alt="Obinna Nweke, Founder and CEO of BeamX Solutions" width="345" height="230" loading="lazy" />
+          <img src="/assets/obinna-headshot.jpg" alt="Obinna Nweke, Founder and CEO of BeamX Solutions" width="346" height="460" loading="lazy" />
           <div>
             <h2>Obinna Nweke, Founder and CEO</h2>
             <p className="muted">Obinna has spent about 8 years helping businesses acquire customers and grow, working where marketing, analytics and finance meet. He was a Decision Scientist at The Marketing Store Worldwide, supporting campaigns for McDonald's, T-Mobile and Samsung. Earlier, he was CMO of Buildzone Housing Solutions, where he built and launched the brand across multiple states, and worked in marketing technology at Netcore Cloud, training banks and businesses across Africa on marketing automation. He began his career in digital marketing at WSI Axon, where he led several marketing campaigns.</p>

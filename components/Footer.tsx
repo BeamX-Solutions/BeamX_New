@@ -21,12 +21,13 @@ export function Footer() {
         <div className="footer-grid">
           <div>
             <img className="footer-logo" src="/assets/logo-colour.png" alt="BeamX Solutions" width={260} height={118} loading="lazy" />
-            <p>Business consulting that reviews, builds and improves. Founded in Lagos in 2023, operating in Nigeria and the United States.</p>
+            <p>From data to decisions: we connect your data, find what it means and help you act on it. Founded in Lagos in 2023, operating in Nigeria and the United States.</p>
             <FooterNewsletter />
           </div>
           <div>
             <h4>What we do</h4>
             <ul>
+              <li><Link href="/orbit">BeamX Orbit</Link></li>
               <li><Link href="/consulting">Consulting</Link></li>
               <li><Link href="/consulting/business-reporting">Business Reporting</Link></li>
               <li><Link href="/consulting/marketing-plan-workshop">Marketing Plan Workshop</Link></li>

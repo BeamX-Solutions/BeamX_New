@@ -20,7 +20,7 @@ const words = (text: string) =>
 
 export const metadata = pageMetadata(
   null,
-  "BeamX is a business consulting company. We review how your business runs, recommend the next steps, build them with our own teams, then track the results and improve them.",
+  "BeamX turns scattered data into decisions. We connect your systems, build analytics that answer real business questions, and work with your team, and AI agents, to act on them.",
   "/",
 );
 
@@ -32,24 +32,24 @@ export default function HomePage() {
           <div className="hero-copy enter">
             <h1>
               <span className="line">
-                We review your{" "}
+                We connect your{" "}
                 <RotatingWord
                   items={[
-                    { word: "business", icon: "building" },
-                    { word: "operations", icon: "layers" },
-                    { word: "income", icon: "coins" },
-                    { word: "marketing", icon: "megaphone" },
-                    { word: "systems", icon: "code" },
+                    { word: "data", icon: "layers" },
+                    { word: "sales", icon: "coins" },
+                    { word: "customers", icon: "users" },
+                    { word: "loans", icon: "building" },
+                    { word: "campaigns", icon: "megaphone" },
                   ]}
                 />,
               </span>{" "}
-              <span className="line"><span className="quiet">plan the</span> next <Glyph name="flag" tilt={6} word="steps" /></span>{" "}
-              <span className="line"><span className="quiet">and</span> carry them out</span>
+              <span className="line"><span className="quiet">find the</span> next <Glyph name="flag" tilt={6} word="decision" /></span>{" "}
+              <span className="line"><span className="quiet">and</span> act on it</span>
             </h1>
-            <p className="lede">BeamX is a business consulting company. We look at how you operate and how money comes in, recommend what to do next, then our own teams build it, track it and keep improving it.</p>
+            <p className="lede">BeamX turns scattered data into decisions. We connect your systems, build analytics that answer real business questions, then work with your team, and AI agents, to act on them.</p>
             <div className="actions">
               <a className="btn btn-primary" href={SITE.CALENDLY} target="_blank" rel="noopener">Book a free call</a>
-              <Link className="btn btn-secondary" href="/platform">See the GDI tools</Link>
+              <Link className="btn btn-secondary" href="/orbit">See BeamX Orbit</Link>
             </div>
             <p className="hero-note">Free 30-minute call, in Lagos and US time zones</p>
           </div>
@@ -69,15 +69,15 @@ export default function HomePage() {
 
       <section className="on-card">
         <div className="container">
-          <p className="statement">{words("Most firms either advise or sell you a tool.")}<span>{words("We review your business, hand each next step to the team that can build it, then track what happens and improve it.")}</span></p>
+          <p className="statement">{words("Most growing businesses run on scattered data and manual reports.")}<span>{words("We bring it into one place, find what it means, and stay to act on it with you.")}</span></p>
         </div>
       </section>
 
       <section>
         <div className="container">
           <div className="section-head">
-            <h2><span className="nw">Review<Glyph name="eye" tilt={-6} />,</span> <span className="nw">recommend<Glyph name="fork" tilt={5} />,</span> <span className="nw">build<Glyph name="code" tilt={-4} />,</span> <Glyph name="trend" tilt={5} word="track" /></h2>
-            <p>Then we go again. What the results show us shapes the next step.</p>
+            <h2><span className="nw">See<Glyph name="eye" tilt={-6} />,</span> <span className="nw">decide<Glyph name="fork" tilt={5} />,</span> <span className="nw">act<Glyph name="bolt" tilt={-4} />,</span> <Glyph name="trend" tilt={5} word="prove" /></h2>
+            <p>Each layer stands on the one below it: data, then insight, then action. Then we measure what changed.</p>
           </div>
           <MethodSteps />
         </div>
@@ -89,11 +89,11 @@ export default function HomePage() {
             <h2><span className="quiet">Three ways to</span> work with <Glyph name="layers" tilt={-5} word="BeamX" /></h2>
           </div>
           <div className="bento bento-3">
-            <Link className="bento-card" href="/consulting" data-reveal>
+            <Link className="bento-card" href="/orbit" data-reveal>
               <Photo src="/assets/home/consulting.jpg" alt="Three colleagues talking through a plan at a meeting table" need="BeamX team working with a client, at a table or whiteboard" />
               <div className="bento-copy">
-                <h3>Consulting</h3>
-                <p>We review your business, then build what it needs.</p>
+                <h3>BeamX Orbit</h3>
+                <p>Your data connected, modelled and acted on, with our team alongside.</p>
               </div>
               <span className="go"><Icon name="arrow" /></span>
             </Link>
@@ -194,12 +194,12 @@ export default function HomePage() {
         <div className="container proof">
           <div className="proof-copy">
             <h2>We <Glyph name="code" tilt={-5} word="build" /> and <Glyph name="trend" tilt={5} word="run" /> <span className="quiet">what we recommend</span></h2>
-            <p className="lede">Advice is not enough. The company that plans the work also does it, and stays to see if it's working.</p>
+            <p className="lede">Advice is not enough. The team that builds your models also sits in your strategy reviews, and stays to see if it's working.</p>
             <ul className="ticks">
-              <li>Strategy, development and marketing in one company</li>
-              <li>Results tracked every week, and the plan adjusted</li>
-              <li>Rooted in Nigeria, operating in the US</li>
-              <li>AI does the analysis, people make the call</li>
+              <li>Data, decision science and strategy in one team</li>
+              <li>Every model validated on held-out data before it informs a decision</li>
+              <li>Agents act within your limits, people approve anything high-stakes</li>
+              <li>A before-and-after scorecard at day 90</li>
             </ul>
             <Link className="btn btn-secondary" href="/work">See our work</Link>
           </div>
@@ -234,7 +234,7 @@ export default function HomePage() {
 
       <section className="on-card">
         <div className="container founder">
-          <img src="/assets/obinna-headshot.jpeg" alt="Obinna Nweke, Founder and CEO of BeamX Solutions" width="345" height="230" loading="lazy" />
+          <img src="/assets/obinna-headshot.jpg" alt="Obinna Nweke, Founder and CEO of BeamX Solutions" width="346" height="460" loading="lazy" />
           <div>
             <blockquote>Small, well-made decisions compound into growth</blockquote>
             <p className="who"><strong>Obinna Nweke</strong>, Founder and CEO. Formerly Decision Scientist at The Marketing Store Worldwide, supporting campaigns for McDonald's, T-Mobile and Samsung.</p>
