@@ -27,12 +27,8 @@ export function Footer() {
           <div>
             <h4>What we do</h4>
             <ul>
-              <li><Link href="/orbit">BeamX Orbit</Link></li>
               <li><Link href="/consulting">Consulting</Link></li>
-              <li><Link href="/consulting/business-reporting">Business Reporting</Link></li>
-              <li><Link href="/consulting/marketing-plan-workshop">Marketing Plan Workshop</Link></li>
               <li><Link href="/platform">GDI Platform</Link></li>
-              <li><Link href="/platform/beacon">Beacon</Link></li>
               <li><Link href="/foundation">BeamX Foundation</Link></li>
             </ul>
           </div>
